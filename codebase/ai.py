@@ -56,17 +56,15 @@ def call_model(system: str, user: str) -> dict:
         r = call_openai(system, user)
     elif MODEL_PROVIDER == "anthropic":
         r = call_claude(system, user)
-    elif MODEL_PROVIDER == "openrouter":
-        r = call_openai(system, user, url="https://openrouter.ai/api/v1/chat/completions")
     elif MODEL_PROVIDER == "ollama":
         r = call_ollama(system, user)
     else:
-        raise NotImplementedError("MODEL_PROVIDER=%s chưa hỗ trợ (openai | openrouter | anthropic | ollama | fake)" % MODEL_PROVIDER)
+        raise NotImplementedError("MODEL_PROVIDER=%s chưa hỗ trợ (openai | anthropic | ollama | fake)" % MODEL_PROVIDER)
     return {"text": r["text"], "model": MODEL_NAME,
             "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
 
 
-def post_json(url, headers, body, timeout=120):
+def post_json(url, headers, body, timeout=60):
     """POST JSON, trả JSON phản hồi (chỉ dùng urllib)."""
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
                                  headers=dict({"Content-Type": "application/json"}, **headers))
@@ -77,9 +75,9 @@ def post_json(url, headers, body, timeout=120):
         raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
 
 
-def call_openai(system, user, url="https://api.openai.com/v1/chat/completions"):
+def call_openai(system, user):
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
-    d = post_json(url, {"Authorization": "Bearer " + API_KEY},
+    d = post_json("https://api.openai.com/v1/chat/completions", {"Authorization": "Bearer " + API_KEY},
                   {"model": MODEL_NAME, "messages": messages})
     u = d["usage"]
     return {"text": d["choices"][0]["message"]["content"], "tokens_in": u["prompt_tokens"], "tokens_out": u["completion_tokens"]}

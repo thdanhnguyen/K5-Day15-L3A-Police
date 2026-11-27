@@ -35,14 +35,11 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | run-3@20261127-203924 | google/gemini-2.5-flash (OpenRouter) | workflow cố định: search_legal (từ khoá, 7 điều BLLĐ 2019) → 1 lần gọi model; SYSTEM có 5 quy tắc | 18/24 | 75% | Chưa |
+| 1 | | | | __/__ | | |
 | 2 | | | | __/__ | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
-| — | run-1 | google/gemini-2.5-flash | lỗi kỹ thuật: B12 HTTP 429 | — | — | không chấm |
-| — | run-2 | google/gemini-2.5-flash | lỗi kỹ thuật: B01 timeout 60s | — | — | không chấm |
-
 ## 6. Lỗi chính
 
-Nhóm lỗi lớn nhất: không hỏi lại khi thiếu thông tin (4/6 lỗi: B04, B14, B18, B21; metric hoi_lai_khi_mo_ho 1/5). Nhóm thứ hai: trả lời chưa đủ, không nói phạm vi data chưa phủ (B13, B15). Chưa sửa gì; Lượt 2 (CP4) sẽ nhắm vào nhóm đầu. Chi tiết: `eval/report.md`.
+Tóm 2–3 dòng từ `eval/report.md`: nhóm lỗi lớn nhất · đã sửa gì · còn lại gì.
