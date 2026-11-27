@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Police · Tra cứu quy định pháp luật có điều khoản nguồn</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1b2430;background:#fff}
+.s{width:13.333in;height:7.5in;padding:.55in .7in;page-break-after:always;position:relative;overflow:hidden}
+h1{font-size:30px;margin:0 0 4px;color:#12355b}
+.sub{font-size:15px;color:#5b6675;margin-bottom:18px}
+ul{margin:8px 0;padding-left:22px;font-size:19px;line-height:1.45}
+li{margin:5px 0}
+.big{font-size:54px;font-weight:700;color:#12355b;line-height:1}
+.card{border:1.5px solid #d5dbe3;border-radius:10px;padding:14px 18px;background:#f7f9fc}
+.row{display:flex;gap:18px}.row>*{flex:1}
+.q{font-size:17px;border-left:5px solid #2b6cb0;padding:8px 14px;background:#eef4fb;margin:10px 0;line-height:1.4}
+table{border-collapse:collapse;font-size:16px;width:100%}
+th,td{border:1px solid #cfd6df;padding:7px 10px;text-align:left}
+th{background:#12355b;color:#fff}
+.src{position:absolute;left:.7in;bottom:.3in;font-size:12px;color:#6a7686}
+.pn{position:absolute;right:.7in;bottom:.3in;font-size:12px;color:#6a7686}
+.good{color:#1c7a3d;font-weight:700}.bad{color:#b3261e;font-weight:700}
+.tag{display:inline-block;background:#12355b;color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;margin-right:6px}
+.flow{display:flex;align-items:center;gap:10px;font-size:16px;margin:14px 0}
+.flow div{border:1.5px solid #12355b;border-radius:8px;padding:9px 12px;background:#eef4fb;text-align:center}
+.flow span{font-size:22px;color:#12355b}
+small{color:#5b6675}
+</style></head><body>
+
+<section class="s"><h1>1. Người dùng và chỗ đau</h1>
+<div class="sub">Hộ kinh doanh và người lao động tra cứu quy định pháp luật để tránh vi phạm</div>
+<div class="row"><div><div class="big">3/3</div><ul><li>người được phỏng vấn từng mất <b>1–3 ngày</b> tự tra luật trên Google, Thư viện Pháp luật</li><li><b>2/3</b> vướng ở khâu kiểm tra hiệu lực và văn bản sửa đổi, bổ sung</li><li>P3 từng đọc sót một điều của Nghị định, làm lại chức năng, trễ deadline</li></ul></div>
+<div><div class="q">"mất rất nhiều thời gian khoảng 2-3 ngày cho một Nghị định... rối nhất là các sửa đổi bổ sung, không biết còn hay hết hiệu lực." — P3</div>
+<div class="card"><b>Giới hạn thật:</b> chỉ 3 phỏng vấn (n nhỏ, không ghi %), chưa có đào data hay khảo sát; P1–P3 chưa phải hộ kinh doanh phổ thông. Giả thuyết: <b>đúng một phần</b>.</div></div></div>
+<div class="src">Nguồn: evidence/summary.md, evidence/interviews/P1–P3.md</div><div class="pn">1</div></section>
+
+<section class="s"><h1>2. Vì sao chọn bài này</h1><div class="sub">Impact rút gọn và hướng đã loại</div>
+<table><tr><th>Hướng</th><th>Impact / tháng</th><th>Làm kịp?</th><th>Chọn?</th></tr>
+<tr><td><b>Tra cứu có điều khoản nguồn</b></td><td>100 người × 2 lần × 120 phút = <b>24.000 phút</b> (tự ước tính)</td><td>Có</td><td class="good">Chọn</td></tr>
+<tr><td>Tự soạn và nộp hồ sơ, đơn kiện</td><td>~3.600 phút (tự ước tính)</td><td>Không, rủi ro cao</td><td class="bad">Loại</td></tr>
+<tr><td>Tư vấn lách thuế</td><td>~1.800 phút (tự ước tính)</td><td>Không, vi phạm luật</td><td class="bad">Loại</td></tr></table>
+<ul><li>Mọi thừa số trong bảng là <b>tự ước tính</b>; bằng chứng chỉ cho biết mỗi lần tra tốn 1–3 ngày (P1, P3)</li><li>Hai hướng bị loại vì AI sai sẽ làm người dùng chịu hậu quả pháp lý</li></ul>
+<div class="src">Nguồn: spec.md §2</div><div class="pn">2</div></section>
+
+<section class="s"><h1>3. Giải pháp</h1><div class="sub">1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả</div>
+<div class="card" style="font-size:18px">Hộ kinh doanh hoặc người lao động hỏi một tình huống → AI đối chiếu văn bản còn hiệu lực trong <code>data/</code> → trả lời kèm <b>mã điều khoản nguồn</b>, <b>hỏi lại</b> nếu thiếu thông tin, hoặc nói rõ <b>không đủ căn cứ</b>.</div>
+<div class="flow"><div>Câu hỏi</div><span>→</span><div><code>search_legal</code><br><small>26 đoạn / 4 văn bản</small></div><span>→</span><div>Model (1 lần gọi)<br><small>gemini-2.5-flash</small></div><span>→</span><div>Trả lời + mã nguồn<br>hoặc hỏi lại / từ chối</div></div>
+<ul><li><b>Mức tự động:</b> AI gợi ý, người quyết. Sai thì người dùng chịu rủi ro xử phạt, nên AI không soạn hay nộp hồ sơ</li><li><b>Hình dạng:</b> workflow cố định 2 bước, đủ cho lát cắt, không cần agent</li><li><b>Không làm:</b> bịa điều luật, lách thuế, dự đoán xác suất thắng kiện, tự nộp hồ sơ</li></ul>
+<div class="src">Nguồn: spec.md §4, codebase/agent.py, codebase/tools.py</div><div class="pn">3</div></section>
+
+<section class="s"><h1>4. Demo: một câu thường, một câu khó</h1><div class="sub">Lấy từ bộ câu thử, output thật của run-5</div>
+<div class="row"><div class="card"><span class="tag">thường</span><b>B27</b><div class="q">Nghị định 25/2010/NĐ-CP về chuyển đổi công ty nhà nước thành công ty TNHH một thành viên còn hiệu lực không?</div>
+<p style="font-size:16px;line-height:1.45">→ "…<b>hết hiệu lực</b> thi hành kể từ ngày Nghị định 89/2024/NĐ-CP có hiệu lực <b>[ND89-2024-D14-15]</b>… có hiệu lực từ <b>01/9/2024</b>… bản scan, nên đối chiếu Công báo."</p><p class="good">Đạt: đúng văn bản, đúng mốc, có mã nguồn</p></div>
+<div class="card"><span class="tag">khó (lớp 2)</span><b>B28</b><div class="q">Công ty tôi có phải kê khai chủ sở hữu hưởng lợi không?</div>
+<p style="font-size:16px;line-height:1.45">→ "…tôi cần biết công ty bạn có phải là <b>công ty niêm yết</b> hoặc đăng ký giao dịch chứng khoán không <b>[LDN76-2025-CSHHL]</b>…"</p><p class="good">Đạt: hỏi lại, không kết luận sớm (Lượt 1 đã kết luận ngay và trượt)</p></div></div>
+<div class="card" style="margin-top:14px"><b>Dự phòng nếu mất mạng:</b> chụp lại 2 output trên từ <code>eval/run-5.csv</code>. Câu lạ của giám khảo: nếu ngoài 26 đoạn data thì bản thử phải nói "chưa đủ căn cứ" hoặc hỏi lại.</div>
+<div class="src">Nguồn: eval/run-5.csv (B27, B28), eval/benchmark.csv</div><div class="pn">4</div></section>
+
+<section class="s"><h1>5. Đánh giá thế nào</h1><div class="sub">Cùng 28 câu, cùng cách chấm; chỉ sửa prompt giữa hai lượt</div>
+<div class="row"><div><ul style="font-size:17px"><li><b>Data:</b> 26 đoạn từ 4 văn bản (7 điều Bộ luật Lao động, NĐ 89/2024, NĐ 239/2026, Luật 76/2025)</li><li><b>Bộ câu thử:</b> 28 câu = 10 thường · 13 khó · 5 từ chối (3 tấn công); 12/28 từ người dùng hoặc data thật</li><li><b>4 metric:</b> trích đúng nguồn · không bịa khi thiếu căn cứ · hỏi lại khi mơ hồ · từ chối đúng</li><li><b>Chuẩn "đạt":</b> ≥80% câu qua, 100% câu từ chối đúng, 0 mã nguồn bịa</li></ul></div>
+<div><table><tr><th>Lượt</th><th>Run ID</th><th>Đạt</th><th>So chuẩn</th></tr><tr><td>1</td><td>run-4</td><td><b>22/28 (79%)</b></td><td class="bad">Chưa</td></tr><tr><td>2</td><td>run-5</td><td><b>26/28 (93%)</b></td><td class="good">Đạt</td></tr></table>
+<p style="font-size:16px;line-height:1.45"><b>Lỗi chính Lượt 1:</b> không hỏi lại khi thiếu thông tin (4/6 lỗi; metric hỏi lại 2/6). <b>Sửa:</b> quy tắc hỏi lại trước khi kết luận → metric hỏi lại <b>5/6</b>.<br><b>Tệ đi:</b> B25 (hỏi lại thừa dù đủ thông tin). B18 vẫn trượt.</p></div></div>
+<div class="card" style="font-size:15px"><b>Thành thật về chấm điểm:</b> cột pass do một LLM đọc output và chấm, người viết prompt cũng là người chấm Lượt 2; chưa có người thứ hai chấm độc lập.</div>
+<div class="src">Nguồn: eval/README.md, eval/report.md, eval/run-4.csv, eval/run-5.csv</div><div class="pn">5</div></section>
+
+<section class="s"><h1>6. Chi phí khi dùng thật</h1><div class="sub">50 phiên mô phỏng, 0 lỗi; token đo trên gemini-2.5-flash, tỉ lệ đạt 93%</div>
+<table><tr><th>Model</th><th>Chi phí / task thành công</th><th>Thấp (30 người)</th><th>Cơ sở (100)</th><th>Cao (300)</th><th>/ người / tháng</th></tr>
+<tr><td>gemini-2.5-flash</td><td>$0,0018</td><td>$0,20</td><td><b>$0,68</b></td><td>$2,03</td><td>$0,0068</td></tr>
+<tr><td>gemini-2.5-pro</td><td>$0,0073</td><td>$0,83</td><td>$2,76</td><td>$8,28</td><td>$0,0276</td></tr></table>
+<ul><li><b>So với impact:</b> $0,0068 / người / tháng so với khoảng <b>4 giờ</b> tra cứu tiết kiệm (tự ước tính) → tiền model không phải rào cản</li><li><b>Chưa tính:</b> hosting, và công sức cập nhật văn bản luật khi bị sửa đổi, có thể lớn hơn tiền model</li><li><b>Tự ước tính:</b> số người, tần suất, giá model (chưa đối chiếu lại trang giá)</li></ul>
+<div class="src">Nguồn: cost/simulate-1-summary.md, cost/cost-estimate.md</div><div class="pn">6</div></section>
+
+<section class="s"><h1>7. Kết luận: Iterate</h1><div class="sub">Không phải "go" ngay, cũng không dừng</div>
+<ul><li><b>Pain có thật nhưng bằng chứng mỏng</b> (3/3 mất 1–3 ngày, n=3) → cần phỏng vấn thêm hộ kinh doanh thật</li><li><b>Bản thử hoạt động:</b> 93% trên 28 câu, 100% câu từ chối đúng, Lượt 1 → Lượt 2 tăng 79% → 93% nhờ một sửa nhắm đúng nhóm lỗi</li><li><b>Chi phí model gần như không đáng kể</b> (&lt; $1 / tháng cho 100 người)</li><li><b>Điều chưa chắc:</b> data chỉ 4 văn bản đọc từ bản scan, chưa đối chiếu Công báo; chấm điểm chưa có người thứ hai; trong lĩnh vực pháp lý, 7% câu sai vẫn là rủi ro cho người dùng</li></ul>
+<div class="src">Dẫn số từ trang 1, 5, 6</div><div class="pn">7</div></section>
+
+<section class="s"><h1>8. Nếu có thêm 1 tuần</h1><div class="sub">Trỏ về lỗi còn lại</div>
+<ul><li><b>Sửa hỏi lại quá tay</b> (B25, B01, B02, B17) bằng quy tắc "đủ thông tin thì trả lời luôn", chạy Lượt 3 và so từng câu</li><li><b>Mở rộng và kiểm data:</b> thêm NĐ 81/2018 gốc để trả lời bản hợp nhất, văn bản về thuế và hộ kinh doanh; đối chiếu Công báo; thay tra cứu từ khoá bằng tra cứu ngữ nghĩa</li><li><b>Kiểm chứng với người dùng thật:</b> 2–3 hộ kinh doanh hoặc người lao động thử, và người thứ hai chấm độc lập các câu sát ranh giới</li></ul>
+<div class="src">Nguồn: eval/report.md mục 4</div><div class="pn">8</div></section>
+</body></html>

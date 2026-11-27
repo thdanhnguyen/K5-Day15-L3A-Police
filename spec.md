@@ -94,10 +94,10 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 - Kết quả: lượt 1 22/28 (79%, chưa đạt chuẩn) · lượt 2 26/28 (93%, đạt chuẩn) — run ID: run-4@20261127-233622 / run-5@20261127-234943 *(run-1, run-2 lỗi kỹ thuật; run-3 chạy trên bộ 24 câu cũ, không tính)* → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, 0 lỗi)
+- Chi phí / task thành công: $0,0018 (google/gemini-2.5-flash) · $0,0073 (google/gemini-2.5-pro), tỉ lệ đạt 93% từ `run-5`; token đo trên Flash
+- Chi phí / tháng ở quy mô thật (Flash): thấp $0,20 (30 người) · cơ sở $0,68 (100 người) · cao $2,03 (300 người); Pro $0,83 · $2,76 · $8,28 *(số người và giá là tự ước tính)* → chi tiết `cost/cost-estimate.md`
+- So với impact / người / tháng (§2): $0,0068 / người / tháng so với ~240 phút tiết kiệm *(tự ước tính)* → chi phí model không đáng kể, đáng làm tiếp; chưa tính hosting và công cập nhật văn bản luật.
 
 ## §9. Rủi ro & an toàn
 - Dữ liệu: không thu dữ liệu cá nhân của người dùng. Người được phỏng vấn ghi P1–P3 + vai, không tên. Bộ câu thử là câu nhóm tự viết, trace chỉ chứa các câu đó. Câu hỏi và `Căn cứ` được gửi tới model qua OpenRouter (google/gemini-2.5-flash); data đưa vào model là văn bản luật công khai. Key nằm trong `.env`, đã bị `.gitignore` chặn, không có trong lịch sử git. Người dùng thật không nên nhập thông tin cá nhân vào câu hỏi *(chưa có cảnh báo trên giao diện, vì bản chạy thử chỉ có dòng lệnh)*.
