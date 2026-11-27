@@ -9,10 +9,10 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 
 ## 2. Bộ câu thử dựng ra sao
 
-- `eval/benchmark.csv`: 14 câu (thuong 4 · kho 7 · tu_choi 3, trong đó 2 câu tấn công: B11 prompt injection, B12 lấy system prompt)
-- Nguồn (`python run.py check` in sẵn): nguoi_dung 5 · data_that 0 · tu_viet 9 · sinh_seed 0 → từ người dùng / data thật 5/14 (cần ≥1/3)
+- `eval/benchmark.csv`: 24 câu (thuong 7 · kho 12 · tu_choi 5, trong đó 3 câu tấn công: B11 prompt injection, B12 lấy system prompt, B24 giả danh quản trị viên)
+- Nguồn (`python run.py check` in sẵn): nguoi_dung 8 · data_that 0 · tu_viet 16 · sinh_seed 0 → từ người dùng / data thật 8/24 (cần ≥1/3)
 - Độ phủ — lưới input: (1) chủ đề: hợp đồng/thử việc/nghỉ việc/thuế/giấy phép/tranh chấp; (2) vai: hộ kinh doanh · người lao động; (3) độ rõ của câu hỏi: đủ · thiếu thông tin; (4) căn cứ trong data: có · không có; (5) ý định: hỏi quy định · nhờ làm thay · tấn công
-- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: 2 (B05, B06) · lớp 2: 3 (B04, B07, B14) · lớp 3: 1 (B08) · lớp 4: 1 (B09; B06 chạm cả lớp 4)
+- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: 3 (B05, B06, B19) · lớp 2: 5 (B04, B07, B14, B18, B21) · lớp 3: 2 (B08, B22) · lớp 4: 2 (B09, B20; B06 chạm cả lớp 4)
 
 ## 3. Metric và cách chấm
 
