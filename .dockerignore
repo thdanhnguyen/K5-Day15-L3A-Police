@@ -1,0 +1,58 @@
+# env
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.env
+
+# python
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# mô hình nặng
+data/
+finetune/saved_model/
+finetune/checkpoints/
+app/models
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# logs
+logs/
+*.log
+*.tmp
+*.temp
+
+# ide
+.git/
+.gitignore
+.gitattributes
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scripts chạy host
+*.bat
+*.sh
+docker-compose*.yml
+docker-compose*.yaml
+
+test/

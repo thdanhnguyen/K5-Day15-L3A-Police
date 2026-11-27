@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal GraphRAG - Trợ lý & Quản trị Tri thức Pháp luật</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=1.2">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased h-screen flex flex-col font-sans overflow-hidden">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 shrink-0 z-50 shadow-sm h-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm tracking-wider shadow-xs">
+                    LGR
+                </div>
+                <div>
+                    <h1 class="font-bold text-base text-slate-900 leading-tight" data-i18n="app_title">Legal GraphRAG</h1>
+                    <p class="text-xs text-slate-500" data-i18n="app_subtitle">Hệ thống Tra cứu & Quản trị Tri thức Pháp luật Việt Nam</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <!-- Mode Tabs -->
+                <div class="flex items-center space-x-2 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                    <button id="tab-chat-btn" onclick="switchTab('chat')" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-white text-indigo-700 shadow-sm transition" data-i18n="tab_chat">
+                        Hỏi đáp Pháp luật
+                    </button>
+                    <button id="tab-upload-btn" onclick="switchTab('upload')" class="px-4 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition" data-i18n="tab_upload">
+                        Nạp Văn bản
+                    </button>
+                    <button id="tab-data-btn" onclick="switchTab('data')" class="px-4 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition" data-i18n="tab_data">
+                        Dữ liệu Hệ thống (ES & Nebula)
+                    </button>
+                    <button id="tab-eval-btn" onclick="switchTab('eval')" class="px-4 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition" data-i18n="tab_eval">
+                        Kiểm thử & Đánh giá (Benchmark)
+                    </button>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                    <button id="lang-vi-btn" onclick="setLanguage('vi')" class="px-2.5 py-1 text-[11px] font-bold rounded bg-indigo-600 text-white transition">
+                        VI
+                    </button>
+                    <button id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 text-[11px] font-medium rounded text-slate-600 hover:text-slate-900 transition">
+                        EN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col min-h-0 overflow-hidden">
+
+        <!-- ================= TAB 1: CHAT & RETRIEVAL ================= -->
+        <div id="tab-chat" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0 h-full">
+            
+            <!-- Left: Chat Messages & Input (Col 8) -->
+            <div class="lg:col-span-8 flex flex-col bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full min-h-0">
+                <!-- Chat Stream Area -->
+                <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 chat-scroll min-h-0">
+                    <!-- Welcome Block -->
+                    <div class="p-4 bg-indigo-50/60 rounded-xl border border-indigo-100 text-sm text-indigo-950 space-y-2">
+                        <p class="font-bold text-indigo-900 text-base" data-i18n="welcome_title">Hỏi đáp Pháp luật Việt Nam</p>
+                        <p class="text-xs text-indigo-800 leading-relaxed" data-i18n="welcome_desc">
+                            Hệ thống ứng dụng mô hình định tuyến, tìm kiếm kết hợp Elasticsearch BGE-M3 và kiểm tra đồ thị tri thức pháp lý NebulaGraph.
+                        </p>
+                        <div class="pt-2">
+                            <span class="text-xs font-semibold text-indigo-900 block mb-1.5" data-i18n="suggested_label">Gợi ý câu hỏi:</span>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button onclick="fillQuery('Tôi bị tông xe có quyền yêu cầu bồi thường không?')" class="px-2.5 py-1 bg-white border border-indigo-200 text-indigo-700 rounded-md hover:bg-indigo-50 transition" data-i18n="suggest_1">
+                                    Tôi bị tông xe có quyền yêu cầu bồi thường không?
+                                </button>
+                                <button onclick="fillQuery('Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là bao lâu?')" class="px-2.5 py-1 bg-white border border-indigo-200 text-indigo-700 rounded-md hover:bg-indigo-50 transition" data-i18n="suggest_2">
+                                    Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là bao lâu?
+                                </button>
+                                <button onclick="fillQuery('Hợp đồng đặt cọc mua bán nhà đất cần tuân thủ điều kiện gì?')" class="px-2.5 py-1 bg-white border border-indigo-200 text-indigo-700 rounded-md hover:bg-indigo-50 transition" data-i18n="suggest_3">
+                                    Hợp đồng đặt cọc mua bán nhà đất cần tuân thủ điều kiện gì?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Box Area -->
+                <div class="p-4 bg-white border-t border-slate-200">
+                    <form id="chat-form" onsubmit="submitChat(event)" class="flex items-end space-x-2">
+                        <div class="flex-1 relative">
+                            <textarea id="query-input" rows="1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:bg-white transition leading-normal"></textarea>
+                        </div>
+                        <button 
+                            type="submit" 
+                            id="send-btn"
+                            class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0 shadow-xs h-[38px] flex items-center justify-center"
+                            data-i18n="send_btn"
+                        >
+                            Gửi câu hỏi
+                        </button>
+                    </form>
+                    <p class="text-[11px] text-slate-400 mt-2 text-center" data-i18n="disclaimer">
+                        Lưu ý: Kết quả do AI tổng hợp dựa trên văn bản pháp luật hiện hành và chỉ mang tính chất tham khảo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Inspection & Graph Reasoning Panel (Col 4) -->
+            <div class="lg:col-span-4 flex flex-col bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full min-h-0">
+                <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+                    <div>
+                        <h2 class="font-bold text-xs uppercase tracking-wider text-slate-800" data-i18n="inspector_title">Tiến trình & Căn cứ</h2>
+                        <span id="turn-indicator" class="text-[11px] text-slate-500">Chưa có truy vấn</span>
+                    </div>
+                    <span id="pipeline-status" class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">
+                        Sẵn sàng
+                    </span>
+                </div>
+
+                <!-- Turn History Horizontal Pills -->
+                <div id="turn-history-nav" class="hidden px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center space-x-1.5 overflow-x-auto text-xs chat-scroll shrink-0">
+                    <!-- Dynamic turn buttons injected here -->
+                </div>
+
+                <div id="inspector-content" class="flex-1 p-4 overflow-y-auto space-y-4 text-xs text-slate-600 chat-scroll min-h-0">
+                    <div class="text-slate-400 italic text-center py-10" data-i18n="inspector_empty">
+                        Chưa có truy vấn nào được thực hiện. Khi bạn đặt câu hỏi, toàn bộ nhật ký xử lý thời gian thực và căn cứ pháp lý sẽ hiển thị tại đây.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 2: UPLOAD & INGESTION ================= -->
+        <div id="tab-upload" class="hidden max-w-4xl w-full mx-auto space-y-6 overflow-y-auto chat-scroll h-full pr-1">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-1" data-i18n="upload_title">Nạp Văn bản Quy phạm Pháp luật</h2>
+                <p class="text-xs text-slate-500 mb-5" data-i18n="upload_desc">
+                    Tải lên tài liệu pháp luật (PDF, DOCX, TXT, JSON). Hệ thống sẽ tự động phân loại LegalRank (PhoBERT), cắt chunk theo cấp bậc, embedding BGE-M3 vào Elasticsearch và biểu diễn cây quan hệ trên NebulaGraph.
+                </p>
+
+                <form id="upload-form" onsubmit="submitUpload(event)" class="space-y-4">
+                    <div class="border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-xl p-8 text-center transition bg-slate-50 cursor-pointer" onclick="document.getElementById('file-input').click()">
+                        <input type="file" id="file-input" class="hidden" accept=".pdf,.docx,.txt,.json" onchange="handleFileSelected(event)">
+                        <div class="space-y-2">
+                            <div class="text-sm font-semibold text-slate-700" id="file-name-display" data-i18n="drag_drop">
+                                Chọn file hoặc kéo thả file vào đây
+                            </div>
+                            <p class="text-xs text-slate-400" data-i18n="upload_formats">Hỗ trợ file: PDF, DOCX, TXT, JSON (Tối đa 50MB)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button 
+                            type="submit" 
+                            id="upload-btn" 
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition shadow-sm disabled:opacity-50"
+                            disabled
+                            data-i18n="upload_btn"
+                        >
+                            Bắt đầu Nạp Tài liệu
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Upload Result Card -->
+            <div id="upload-result-container" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <h3 class="text-sm font-bold text-slate-900" data-i18n="upload_result_title">Kết quả Xử lý Tài liệu</h3>
+                    <span id="upload-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" data-i18n="upload_status_processing">
+                        Đang xử lý
+                    </span>
+                </div>
+                <div id="upload-details" class="text-xs text-slate-700 space-y-2 font-mono bg-slate-50 p-4 rounded-lg border border-slate-200 whitespace-pre-wrap" data-i18n="upload_waiting_worker">
+                    Đang chờ tiến trình worker...
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 3: SYSTEM DATA INSPECTION (ES & NEBULA) ================= -->
+        <div id="tab-data" class="hidden max-w-7xl w-full mx-auto space-y-6 overflow-y-auto chat-scroll h-full pr-1">
+            
+            <!-- Top Controls -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900" data-i18n="data_title">Trực quan Cơ sở Dữ liệu & Đồ thị Tri thức</h2>
+                    <p class="text-xs text-slate-500 mt-0.5" data-i18n="data_desc">Kiểm tra trực tiếp các bản ghi đã lưu trong Elasticsearch và mạng lưới đỉnh/cạnh trong NebulaGraph</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span id="data-updated-time" class="text-xs text-slate-400" data-i18n="data_not_loaded">Chưa tải dữ liệu</span>
+                    <button onclick="fetchDatabaseInspection()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition shadow-sm" data-i18n="refresh_btn">
+                        Làm mới dữ liệu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overview Metrics Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider" data-i18n="stat_es">Elasticsearch Chunks</p>
+                    <p id="stat-es-total" class="text-2xl font-bold text-indigo-600 mt-2">--</p>
+                    <p id="stat-es-index" class="text-xs text-slate-400 mt-1">Index: legal_chunks_v1 (1024-dim)</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider" data-i18n="stat_nebula_docs">Nút Văn bản (NebulaGraph)</p>
+                    <p id="stat-nebula-docs" class="text-2xl font-bold text-emerald-600 mt-2">--</p>
+                    <p id="stat-nebula-space" class="text-xs text-slate-400 mt-1">Space: legal_graph</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider" data-i18n="stat_nebula_articles">Nút Điều luật (LegalArticle)</p>
+                    <p id="stat-nebula-articles" class="text-2xl font-bold text-cyan-600 mt-2">--</p>
+                    <p class="text-xs text-slate-400 mt-1" data-i18n="stat_nebula_article_desc">Thực thể phân cấp Điều</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider" data-i18n="stat_nebula_edges">Tổng Cạnh Quan hệ (Edges)</p>
+                    <p id="stat-nebula-edges" class="text-2xl font-bold text-amber-600 mt-2">--</p>
+                    <p id="stat-nebula-edge-desc" class="text-xs text-slate-400 mt-1" data-i18n="stat_nebula_edge_desc">7 loại liên kết pháp lý</p>
+                </div>
+            </div>
+
+            <!-- Edge Types Breakdown Badge Bar -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="edge_dist_title">Phân bố Các Loại Cạnh Quan hệ Pháp lý trên NebulaGraph</h3>
+                <div id="edge-breakdown-container" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-indigo-700 block text-base" id="cnt-PART_OF">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_part_of">PART_OF (Thuộc VB)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-blue-700 block text-base" id="cnt-BASED_ON">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_based_on">BASED_ON (Căn cứ)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-emerald-700 block text-base" id="cnt-GUIDES">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_guides">GUIDES (Hướng dẫn)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-amber-700 block text-base" id="cnt-AMENDS">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_amends">AMENDS (Sửa đổi)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-red-700 block text-base" id="cnt-REPLACES">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_replaces">REPLACES (Thay thế)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-rose-700 block text-base" id="cnt-REPEALS">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_repeals">REPEALS (Bãi bỏ)</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-center">
+                        <span class="font-bold text-purple-700 block text-base" id="cnt-REFERENCES">0</span>
+                        <span class="text-slate-500 text-[11px]" data-i18n="badge_references">REFERENCES (Viện dẫn)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Columns Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Section 1: Elasticsearch Documents & Chunks -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-sm text-slate-800" data-i18n="es_sec_title">1. Danh sách Văn bản trong Elasticsearch</h3>
+                        <span id="es-status-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Đang kiểm tra...</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-3" data-i18n="th_doc_name">Tên Văn bản</th>
+                                    <th class="py-2.5 px-2" data-i18n="th_rank">Cấp (Rank)</th>
+                                    <th class="py-2.5 px-2 text-right" data-i18n="th_chunks">Số Chunks</th>
+                                    <th class="py-2.5 px-3" data-i18n="th_hash">Mã Băm (Hash)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="es-docs-tbody" class="divide-y divide-slate-100 text-slate-700">
+                                <tr>
+                                    <td colspan="4" class="py-4 text-center text-slate-400 italic" data-i18n="loading_data">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 10 Sample Chunks -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-700 mb-2" data-i18n="es_sample_title">Mẫu 10 Chunks mới nhất đã lập chỉ mục:</h4>
+                        <div id="es-samples-list" class="space-y-2 max-h-72 overflow-y-auto chat-scroll pr-1 text-xs">
+                            <p class="text-slate-400 italic text-center py-4" data-i18n="no_data">Chưa có dữ liệu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: NebulaGraph Nodes & Edges -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-sm text-slate-800" data-i18n="nebula_sec_title">2. Nút & Quan hệ trong NebulaGraph</h3>
+                        <span id="nebula-status-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Đang kiểm tra...</span>
+                    </div>
+
+                    <!-- LegalDocument Nodes -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 mb-2" data-i18n="nebula_nodes_title">Các Nút Văn bản (LegalDocument):</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2.5 px-3" data-i18n="th_vid">ID Văn bản (VID)</th>
+                                        <th class="py-2.5 px-3" data-i18n="th_doc_name">Tên Văn bản</th>
+                                        <th class="py-2.5 px-2" data-i18n="th_rank_short">Cấp</th>
+                                        <th class="py-2.5 px-3" data-i18n="th_issuer">Cơ quan ban hành</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="nebula-docs-tbody" class="divide-y divide-slate-100 text-slate-700">
+                                    <tr>
+                                        <td colspan="4" class="py-4 text-center text-slate-400 italic" data-i18n="loading_data">Đang tải dữ liệu...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sample Edges -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-700 mb-2" data-i18n="nebula_edges_title">Mẫu các Cạnh quan hệ pháp lý:</h4>
+                        <div id="nebula-edges-list" class="space-y-2 max-h-72 overflow-y-auto chat-scroll pr-1 text-xs">
+                            <p class="text-slate-400 italic text-center py-4" data-i18n="no_data">Chưa có dữ liệu</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= TAB 4: EVALUATION & BENCHMARK ================= -->
+        <div id="tab-eval" class="hidden max-w-7xl w-full mx-auto space-y-6 overflow-y-auto chat-scroll h-full pr-1">
+            
+            <!-- Top Header & Dataset Selection -->
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between bg-white p-5 rounded-xl border border-slate-200 shadow-sm gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900" data-i18n="eval_title">Kiểm thử & Đánh giá Chất lượng RAG (Benchmark Legal QA)</h2>
+                    <p class="text-xs text-slate-500 mt-1" data-i18n="eval_desc">
+                        Kiểm thử hàng loạt bộ câu hỏi thực tế (Hugging Face Legal QA), phân loại theo từng bộ luật và đánh giá độ chính xác truy xuất (Hit Rate) & thời gian phản hồi.
+                    </p>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                    <input type="file" id="eval-file-input" class="hidden" accept=".json" onchange="handleEvalFileSelected(event)">
+                    <button onclick="document.getElementById('eval-file-input').click()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg transition border border-slate-200">
+                        Nạp tệp JSON khác
+                    </button>
+                    <button onclick="fetchEvaluationSummary()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition shadow-sm">
+                        Làm mới danh sách
+                    </button>
+                </div>
+            </div>
+
+            <!-- Law Category Cards Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700" data-i18n="eval_law_select_title">
+                        1. Chọn Bộ luật để Kiểm thử hàng loạt
+                    </h3>
+                    <span id="eval-dataset-info" class="text-xs text-slate-500 font-mono">Đang tải dataset...</span>
+                </div>
+
+                <div id="eval-laws-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+                    <!-- Dynamic Law Cards injected here -->
+                    <div class="p-4 bg-white rounded-xl border border-slate-200 text-center animate-pulse">
+                        <div class="h-4 bg-slate-200 rounded w-3/4 mx-auto mb-2"></div>
+                        <div class="h-6 bg-slate-200 rounded w-1/2 mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Control Bar -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="text-xs font-bold text-slate-700">2. Số lượng mẫu test:</span>
+                        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50" id="eval-sample-size-group">
+                            <button type="button" onclick="setEvalSampleSize(5)" class="px-3 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900" data-size="5">5 câu</button>
+                            <button type="button" onclick="setEvalSampleSize(10)" class="px-3 py-1 text-xs font-semibold rounded-md transition bg-white text-indigo-700 shadow-sm" data-size="10">10 câu</button>
+                            <button type="button" onclick="setEvalSampleSize(20)" class="px-3 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900" data-size="20">20 câu</button>
+                            <button type="button" onclick="setEvalSampleSize(50)" class="px-3 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900" data-size="50">50 câu</button>
+                            <button type="button" onclick="setEvalSampleSize(100)" class="px-3 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900" data-size="100">100 câu</button>
+                            <button type="button" onclick="setEvalSampleSize(0)" class="px-3 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900" data-size="0">Tất cả</button>
+                        </div>
+
+                        <label class="inline-flex items-center space-x-2 text-xs text-slate-600 cursor-pointer ml-2">
+                            <input type="checkbox" id="eval-ai-gen-checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                            <span>Sinh câu trả lời AI (Full Pipeline)</span>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <button id="eval-stop-btn" onclick="stopEvaluation()" class="hidden bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium px-4 py-2 rounded-lg transition shadow-sm">
+                            Dừng kiểm thử
+                        </button>
+                        <button id="eval-start-btn" onclick="startEvaluation()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-5 py-2 rounded-lg transition shadow-sm">
+                            Bắt đầu Kiểm thử hàng loạt
+                        </button>
+                        <button id="eval-export-btn" onclick="exportEvaluationResults()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition shadow-sm">
+                            Xuất kết quả JSON
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div id="eval-progress-container" class="hidden space-y-1.5 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="eval-progress-status" class="font-bold text-indigo-700">Đang thực thi...</span>
+                        <span id="eval-progress-count" class="text-slate-500 font-mono">0 / 0</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="eval-progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Live Metrics Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Tỷ lệ Trúng Điều luật (Hit Rate)</p>
+                    <p id="stat-eval-hit-rate" class="text-2xl font-bold text-indigo-600 mt-2">--%</p>
+                    <p id="stat-eval-hit-count" class="text-xs text-slate-400 mt-1">Khớp đúng số hiệu Điều luật</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Tỷ lệ Đúng Bộ luật (Doc Match)</p>
+                    <p id="stat-eval-doc-rate" class="text-2xl font-bold text-emerald-600 mt-2">--%</p>
+                    <p id="stat-eval-doc-count" class="text-xs text-slate-400 mt-1">Trích dẫn đúng văn bản pháp lý</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Khớp Cả Điều & Luật (Exact)</p>
+                    <p id="stat-eval-exact-count" class="text-2xl font-bold text-cyan-600 mt-2">--</p>
+                    <p class="text-xs text-slate-400 mt-1">Khớp chuẩn xác 100%</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Thời gian phản hồi TB</p>
+                    <p id="stat-eval-avg-latency" class="text-2xl font-bold text-amber-600 mt-2">--s</p>
+                    <p class="text-xs text-slate-400 mt-1">Độ trễ trung bình trên mỗi câu</p>
+                </div>
+            </div>
+
+            <!-- Detailed Results Table -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
+                    <div class="flex items-center space-x-2">
+                        <h3 class="font-bold text-sm text-slate-800">3. Bảng Kết quả Kiểm thử Chi tiết</h3>
+                        <span id="eval-results-count-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">0 mẫu</span>
+                    </div>
+
+                    <!-- Filter chips -->
+                    <div class="flex items-center space-x-1.5 text-xs">
+                        <button onclick="filterEvalResults('all')" id="filter-eval-all" class="px-2.5 py-1 rounded-md font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Tất cả</button>
+                        <button onclick="filterEvalResults('hit')" id="filter-eval-hit" class="px-2.5 py-1 rounded-md text-slate-600 hover:bg-slate-100">Đạt (Khớp điều)</button>
+                        <button onclick="filterEvalResults('missed')" id="filter-eval-missed" class="px-2.5 py-1 rounded-md text-slate-600 hover:bg-slate-100">Chưa đạt</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3 w-10 text-center">#</th>
+                                <th class="py-2.5 px-3 w-2/5">Câu hỏi Tình huống</th>
+                                <th class="py-2.5 px-3">Chuẩn (Ground Truth)</th>
+                                <th class="py-2.5 px-3">RAG Truy xuất</th>
+                                <th class="py-2.5 px-2 text-center w-28">Đánh giá</th>
+                                <th class="py-2.5 px-2 text-center w-16">Thời gian</th>
+                                <th class="py-2.5 px-2 text-center w-16">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eval-results-tbody" class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td colspan="7" class="py-8 text-center text-slate-400 italic">
+                                    Chưa có bài kiểm thử nào được chạy. Vui lòng chọn Bộ luật và bấm "Bắt đầu Kiểm thử hàng loạt".
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Detail Modal for Single Evaluation Result -->
+        <div id="eval-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200">
+                    <h3 class="font-bold text-sm text-slate-800" id="eval-modal-title">Chi tiết Kết quả Kiểm thử</h3>
+                    <button onclick="closeEvalModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-2 py-1">✕</button>
+                </div>
+                <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-700 chat-scroll" id="eval-modal-body">
+                    <!-- Dynamic modal content -->
+                </div>
+                <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                    <button onclick="closeEvalModal()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-lg text-xs font-semibold text-slate-700">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- App JavaScript -->
+    <script src="/static/js/app.js?v=1.9"></script>
+</body>
+</html>

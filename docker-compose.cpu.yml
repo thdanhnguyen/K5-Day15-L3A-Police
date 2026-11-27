@@ -1,0 +1,16 @@
+services:
+  api:
+    deploy:
+      resources:
+        reservations:
+          devices: !reset []
+  worker:
+    deploy:
+      resources:
+        reservations:
+          devices: !reset []
+  query_worker:
+    deploy:
+      resources:
+        reservations:
+          devices: !reset []
