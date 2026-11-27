@@ -11,10 +11,10 @@
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
-| 1 | Nguyễn Thành Danh | 2A202603493 | Đội trưởng | ____ |
-| 2 | Lưu Đăng Tuấn | 2A202603454 | Thành viên | ____ |
-| 3 | Võ Lê Hải Đăng | 2A202603577 | Thành viên | ____ |
-| 4 | Nguyễn Thị Hồng San | 2A202603513 | Thành Viên | ____ |
+| 1 | Nguyễn Thành Danh | 2A202603493 | Đội trưởng | Điều phối chung, viết `canvas.md`, `spec.md`, tổng hợp bằng chứng (`evidence/`) và `slides/` |
+| 2 | Lưu Đăng Tuấn | 2A202603454 | Thành viên | Code chính: luồng xử lý AI & kết nối model (`codebase/agent.py`, `codebase/ai.py`), chạy `eval` / `simulate` |
+| 3 | Võ Lê Hải Đăng | 2A202603577 | Thành viên | Code chính: công cụ tra cứu & dữ liệu (`codebase/tools.py`, `data/`), tích hợp luồng và tối ưu prompt |
+| 4 | Nguyễn Thị Hồng San | 2A202603513 | Thành viên | Xây dựng bộ câu thử & metric (`eval/benchmark.csv`, `eval/metric_spec.yaml`), chấm `pass` và `validation/` |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.

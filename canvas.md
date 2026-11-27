@@ -1,4 +1,4 @@
-# Canvas — [tên nhóm] · Track [A–F]
+# Canvas — Police - Track F
 
 > Điền ở guide bước 1.4. CP1 17:00 Thứ Sáu 27/11: nộp bản đầu, đủ 7 dòng (dòng 4 được ghi giả thuyết + nguồn sẽ kiểm).
 > CP2 19:30 Thứ Sáu 27/11: cập nhật (số bằng chứng đầu, lát cắt đã chốt) và điền dòng "Đã đổi gì so với CP1".
@@ -7,10 +7,10 @@
 | # | Dòng | Nhóm điền |
 |---|---|---|
 | 1 | Track + lát cắt dự kiến | F |
-| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | Người dùng là hộ kinh doanh hoặc các trường hợp khác |
-| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Hộ kinh doanh trong quá trình thực hiện quá trình kinh doanh thì gặp phải rất nhiều khó khăn vì có quá nhiều luật, dẫn đến không biết rõ luật và gây ra vi phạm về sau |
-| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | |
-| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | Chủ hộ kinh doanh mới mở quán ăn tại [phường/xã, tỉnh/thành] hỏi cần chuẩn bị giấy tờ gì để đăng ký hộ kinh doanh, AI đối chiếu với hướng dẫn chính thức còn hiệu lực và trả checklist giấy tờ kèm nguồn, hoặc nói rõ khi không đủ căn cứ |
-| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | AI chỉ trả lời những câu hỏi liên quan đến luật do đây là luật pháp nên không thể suy diễn, sai thì người dùng sẽ bị thiếu dẫn đến thiếu thông tin có thể khiến người dùng vi phạm pháp luật mà không biết |
-| 7 | Phân công có tên | |
+| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | Người dùng là hộ kinh doanh hoặc người lao động, sử dụng lao động |
+| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Hộ kinh doanh, người lao động trong quá trình thực hiện quá trình kinh doanh, công việc của mình thì gặp phải rất nhiều khó khăn vì có quá nhiều luật, dẫn đến không biết rõ luật và gây ra vi phạm về sau |
+| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | Giả thuyết: Hộ kinh doanh và người lao động thường gặp khó khi tra cứu đúng quy định áp dụng cho công việc/kinh doanh vì có quá nhiều văn bản luật, dẫn đến mất thời gian hoặc vi phạm về sau (đúng nếu ≥2/3 người được hỏi kể được ít nhất 1 lần vướng mắc tương tự). Nguồn sẽ kiểm: phỏng vấn ≥3 hộ kinh doanh / người lao động và đối chiếu câu hỏi thực tế với văn bản pháp luật chính thức. |
+| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | Hộ kinh doanh hoặc người lao động hỏi về quy định pháp luật liên quan đến tình huống kinh doanh/lao động cụ thể, AI đối chiếu văn bản quy phạm pháp luật chính thức còn hiệu lực và trả lời kèm điều khoản nguồn cùng các lưu ý tránh vi phạm, hoặc nói rõ khi không đủ căn cứ. |
+| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | AI chỉ tra cứu và giải đáp dựa trên văn bản pháp luật chính thức còn hiệu lực (không suy diễn, không quyết định thay người dùng hay cơ quan chức năng), lý do: nếu AI trả lời sai hoặc thiếu, hộ kinh doanh hoặc người lao động làm theo sẽ tự chịu rủi ro vi phạm pháp luật, bị xử phạt hoặc phát sinh tranh chấp. |
+| 7 | Phân công có tên | Danh (Đội trưởng): điều phối, canvas/spec, bằng chứng & slides, Tuấn & Đăng: code chính (agent, AI, tools, data, chạy eval/simulate), San: bộ câu thử, metric, chấm pass & validation |
 | — | *(CP2)* Đã đổi gì so với CP1 | |
