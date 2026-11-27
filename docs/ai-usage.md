@@ -6,13 +6,14 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 
 | Việc | Công cụ AI | AI làm gì | Người kiểm/sửa gì | Ai phụ trách |
 |---|---|---|---|---|
-| Code bản chạy thử | | | | |
-| Prompt / thiết kế lời gọi mô hình | | | | |
-| Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
-| Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
-| Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
-| Sinh data `synthetic` (nếu có) | | | Seed __ · kiểm tay __ dòng | |
-| Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
-| Slide, văn bản | | | | |
+| Code bản chạy thử (`codebase/ai.py`, `tools.py`, `agent.py`) | Claude Code | Viết nhánh gọi OpenRouter/OpenAI/Anthropic/Ollama (token lấy từ `usage`), công cụ `search_legal` tra từ khoá, luồng 2 bước tra cứu → trả lời | Chạy `eval --try` kiểm token > 0; đọc 28 output ở mỗi lượt. *(Tuấn, Đăng chưa rà code, cần xác nhận)* | San (chạy và kiểm); Tuấn, Đăng (chủ phần này theo `TEAMS.md`) |
+| Prompt / thiết kế lời gọi mô hình (`SYSTEM` trong `agent.py`) | Claude Code | Viết `SYSTEM` Lượt 1; sửa Lượt 2 sau khi xem nhóm lỗi (hỏi lại trước khi kết luận, từ chối có hướng thay thế) | Đọc kết quả Lượt 1 và Lượt 2 để chọn nhóm lỗi; ghi tác dụng phụ (B25 tệ đi, hỏi lại thừa) | San |
+| Đào data (viết script đếm, gợi ý nhãn) | Không dùng | — | — | — |
+| Rà câu hỏi phỏng vấn / khảo sát | Trợ lý AI (theo README của Danh) | Chỉ rà câu dẫn dắt | Danh tự phỏng vấn P1–P3, giữ nguyên câu hỏi và ghi chép | Danh |
+| Viết câu thử (benchmark) | Claude Code | Soạn B01–B28, `expected`, `pass_criterion`; B25–B28 dựa trên 3 văn bản PDF thật | Mỗi câu có `source`; 16/28 câu là `tu_viet` (AI viết). 8 câu dựa chủ đề P1–P3; chưa ai rà độc lập nội dung `expected` | San |
+| Sinh data `synthetic` (nếu có) | Không | — | Không có data synthetic | — |
+| Nạp data văn bản luật (`data/legal_chunks.jsonl`) | Claude Code | Đọc nội dung từ ảnh scan 3 PDF và trang luatvietnam.vn, **diễn đạt lại** thành 26 đoạn có mã nguồn | Chưa kiểm từng đoạn với Công báo/vbpl.vn; ghi giới hạn trong `data/DATA_CARD.md` | San (cần Đăng rà lại) |
+| Chấm cột `pass` bằng LLM (nếu có) | Claude Code (đọc output rồi chấm theo `pass_criterion`, không phải chấm tự động bằng script) | Chấm `pass`, viết `ghi_chu` cho `run-4`, `run-5` | Chưa có người thứ hai chấm độc lập, khớp __/5 chưa đo; Lượt 2 do chính bên viết prompt chấm nên có thể thiên lệch | San |
+| Slide, văn bản (`spec.md` §7–§10, `eval/report.md`, `cost/`) | Claude Code | Soạn nháp slide và các mục kết quả từ số đo thật | Số lấy từ `eval/run-*.csv`, `cost/simulate-*`; giá model và số người là *(tự ước tính)* | San, Danh |
 
 **Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).

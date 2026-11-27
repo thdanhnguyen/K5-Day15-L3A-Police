@@ -302,6 +302,22 @@ python -m finetune.evaluate
 
 ---
 
+## Chạy bản thử của hackathon (`codebase/`, chỉ thư viện chuẩn Python)
+
+Đây là bản được chấm (`run.py eval`, `run.py simulate`); không cần Docker hay `app/`.
+
+```
+cp .env.example .env        # rồi điền 3 dòng: MODEL_PROVIDER (openrouter | openai | anthropic | ollama | fake), MODEL_NAME, API_KEY
+python3 run.py check        # kiểm bộ câu thử + metric
+python3 run.py              # hỏi thử 1 câu
+python3 run.py eval --try   # 3 câu đầu, phải thấy token > 0
+python3 run.py eval         # chạy cả bộ 28 câu → eval/run-N.csv, traces/run-N.jsonl
+python3 run.py score eval/run-N.csv   # sau khi điền cột pass
+python3 run.py simulate     # mô phỏng chi phí ≥50 phiên
+```
+
+Luồng: `codebase/agent.py` → `tools.search_legal` (từ khoá, `data/legal_chunks.jsonl`) → `codebase/ai.py` (1 lần gọi model). Nếu bị `HTTP 429` thêm `--wait 5`. Không commit `.env`.
+
 ## Phần nào thật, phần nào giả
 
 | Thành phần | Thật / Giả | Ghi chú |

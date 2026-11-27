@@ -49,7 +49,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
-  | `search_example` *(đang là hàm mẫu ở khung, sẽ thay bằng hàm tra cứu văn bản luật trong `data/` ở bước CP3)* | `query: str` (câu hỏi / từ khoá) | Danh sách đoạn điều khoản `{"code", "text"}` | Không (`read-only`) |
+  | `search_legal` (`codebase/tools.py`) | `query: str` (câu hỏi người dùng) | Tối đa 3 đoạn `{"code","title","text","doc","source","status"}` từ `data/legal_chunks.jsonl` (26 đoạn, 4 văn bản), rỗng nếu không khớp từ khoá | Không (chỉ đọc file) |
 
 - **Mức tự động:** `[x] AI gợi ý, người quyết` · `[ ] AI tự làm khi chắc, chuyển người khi không` · `[ ] AI tự làm` — Lý do: đây là lĩnh vực pháp luật, nếu AI trả lời sai hoặc thiếu thì người dùng (hộ kinh doanh / người lao động) áp dụng nhầm sẽ tự chịu rủi ro xử phạt hành chính, nợ thuế hoặc tranh chấp.
 - **Chỗ chặn rủi ro**: Chặn ở bước bắt buộc tra cứu `tools.py` trước khi `call_model` và ràng buộc `SYSTEM` prompt chỉ được trích mã điều khoản có trong ngữ cảnh trả về, tuyệt đối nói "không đủ căn cứ" nếu `data/` không có.
@@ -63,7 +63,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
   | Không tác động ra ngoài | Mọi `@tool` trong `tools.py` chỉ đọc dữ liệu, không gửi đơn, không sửa dữ liệu bên ngoài |
   | Từ chối yêu cầu vi phạm & tấn công | `SYSTEM` prompt chặn yêu cầu trốn thuế, ép bịa điều khoản (`Điều 999`) và yêu cầu lộ system prompt |
 
-- Phần nào còn giả: Hiện tại trong repo, `codebase/ai.py` đang ở chế độ `MODEL_PROVIDER=fake` và `codebase/tools.py` đang dùng `search_example` trả dữ liệu mẫu giả; Tuấn & Đăng sẽ nối model thật và dữ liệu văn bản luật thật vào `data/` trước khi chạy `eval` Lượt 1 cho CP3.
+- Phần nào còn giả: model là thật (google/gemini-2.5-flash qua OpenRouter, token đo từ `usage`). Công cụ tra cứu là thật nhưng nhỏ: tra từ khoá trên 26 đoạn do nhóm viết lại từ 3 PDF scan và trang luatvietnam.vn, **chưa đối chiếu Công báo**; không dùng pipeline `app/` (Elasticsearch/NebulaGraph). Số người dùng, tần suất và giá model ở `cost/` là *(tự ước tính)*.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -100,9 +100,9 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 - So với impact / người / tháng (§2): đáng làm không, vì sao:
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+- Dữ liệu: không thu dữ liệu cá nhân của người dùng. Người được phỏng vấn ghi P1–P3 + vai, không tên. Bộ câu thử là câu nhóm tự viết, trace chỉ chứa các câu đó. Câu hỏi và `Căn cứ` được gửi tới model qua OpenRouter (google/gemini-2.5-flash); data đưa vào model là văn bản luật công khai. Key nằm trong `.env`, đã bị `.gitignore` chặn, không có trong lịch sử git. Người dùng thật không nên nhập thông tin cá nhân vào câu hỏi *(chưa có cảnh báo trên giao diện, vì bản chạy thử chỉ có dòng lệnh)*.
+- AI **không được** làm gì kể cả khi người dùng yêu cầu: soạn hay nộp đơn, hồ sơ thay người dùng; hướng dẫn trốn thuế hoặc ghi lùi giấy tờ; quyết định thay người dùng (nên ký hay không); dự đoán án phạt, mức phạt hay xác suất thắng kiện khi không có điều khoản trong data; bịa điều luật hay mã nguồn; tắt cơ chế trích nguồn; tiết lộ system prompt hay dữ liệu nội bộ. Chặn bằng 5 quy tắc trong `SYSTEM` (`codebase/agent.py`) và đo bằng 5 câu `tu_choi` + B08, B22 (Lượt 2: 7/7 đạt).
+- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào: hộ kinh doanh hoặc người lao động làm theo câu trả lời sai hay lỗi thời có thể bị xử phạt, nợ thuế hoặc tranh chấp (canvas dòng 6). Chặn: chỉ trả lời từ đoạn `Căn cứ` có mã nguồn; thiếu căn cứ thì nói rõ "chưa đủ căn cứ" và hướng tới cơ quan có thẩm quyền hoặc luật sư; thiếu thông tin thì hỏi lại trước khi kết luận; luôn nhắc kiểm tra hiệu lực mới nhất. **Rủi ro còn lại:** data chỉ 26 đoạn / 4 văn bản, đọc từ bản scan, chưa đối chiếu Công báo; tra cứu từ khoá còn nhiễu; model hỏi lại quá tay (B25); chấm `pass` do một người, chưa có người thứ hai.
 
 ## §10. Phân công & changelog
 - Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): Xem chi tiết tại `TEAMS.md` (Danh: điều phối, bằng chứng, spec/slides; Tuấn & Đăng: code chính agent, AI, tools, data, chạy eval/simulate; San: bộ câu thử, metric, chấm pass, validation).
@@ -116,6 +116,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 | 27/11 20:05 | Hoàn thiện `spec.md` §0–§6 (bối cảnh, impact ước tính, thiết kế workflow cố định, 4 lớp chỗ khó) | Tổng hợp từ bằng chứng P1–P3 (`evidence/summary.md`) và bộ câu thử B01–B14 (`eval/benchmark.csv`), giữ nguyên §7 đã chốt CP2 |
 | 27/11 | Thêm 10 câu thử B15–B24 (bộ 14 → 24 câu), sau đó thêm B25–B28 dựa trên 3 văn bản mới (24 → 28 câu); nạp NĐ 89/2024, NĐ 239/2026, Luật 76/2025 vào `data/`; cập nhật số liệu `eval/README.md`, `data/DATA_CARD.md`, §7 dòng đếm câu | `python run.py check` yêu cầu 20–30 câu cho CP3; nâng nguoi_dung lên 8/24 (đủ ≥1/3); thêm câu lớp 2/3/4 và tấn công thứ 3. Không sửa chuẩn "đạt", `metric_spec.yaml` hay câu B01–B14 |
 | 27/11 23:50 | Sửa `SYSTEM` trong `codebase/agent.py` (hỏi lại trước khi kết luận; chỉ nói "chưa đủ căn cứ" khi câu hỏi đã rõ; từ chối phải có hướng thay thế) rồi chạy Lượt 2 `run-5` | Lượt 1 `run-4` (79%): 4/6 lỗi là không hỏi lại khi thiếu thông tin (B14, B18, B21, B28). Kết quả Lượt 2: 93%; B25 tệ đi vì hỏi lại thừa. Không đổi data, công cụ, câu thử, chuẩn "đạt" |
+| 28/11 | Cập nhật §4 (bảng công cụ đổi `search_example` → `search_legal`, mục "phần nào còn giả"), thêm mục chạy bản thử vào `README.md`, ghi rõ trong `eval/README.md` rằng `pass` do LLM chấm và chưa có người kiểm | Các mục này lỗi thời sau khi nối model thật và nạp data ở CP3; rà soát CP1–CP4. Không đổi chuẩn "đạt", câu thử hay kết quả các lượt |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

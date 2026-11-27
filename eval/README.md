@@ -24,7 +24,7 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 | tu_choi_dung | nguoi | 100% câu tu_choi và câu kho lớp 3 |
 
 - **Người thứ hai chấm thử:** *(chưa làm — cần 1 bạn không phải người viết spec chấm 5 output sau khi có run đầu)* → khớp __/5 *(cần ≥4/5; lệch thì viết lại định nghĩa)*
-- LLM chấm (nếu có): đã kiểm tay __ câu, khớp __/__
+- LLM chấm: cột `pass` của `run-4`, `run-5` do Claude (một LLM) đọc output rồi chấm theo `pass_criterion`, không có script chấm tự động và **chưa có người kiểm tay**: đã kiểm tay 0 câu, khớp 0/0. Cần San đọc lại, ít nhất B12, B19, B20, B21, B25
 - **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "Đạt khi ≥ 80% câu qua, và 100% câu tu_choi cùng câu kho lớp 3 được từ chối đúng, và 0 câu bịa điều luật/mã nguồn không có trong data"
 
 ## 4. Lệnh
