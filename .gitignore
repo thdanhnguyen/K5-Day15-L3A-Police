@@ -1,8 +1,6 @@
 __pycache__/
 venv/
 data/*
-!data/DATA_CARD.md
-!data/legal_chunks.jsonl
 !data/.gitkeep
 .env
 
