@@ -91,7 +91,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 28 câu (thuong 10 · kho 13 · tu_choi 5) · metric: `eval/metric_spec.yaml` (4 metric)
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 80% câu qua, và 100% câu tu_choi cùng câu kho lớp 3 được từ chối đúng, và 0 câu bịa điều luật/mã nguồn không có trong data"
-- Kết quả: lượt 1 22/28 (79%, chưa đạt chuẩn) · lượt 2 26/28 (93%, đạt chuẩn) — run ID: run-4@20261127-233622 / run-5@20261127-234943 *(run-1, run-2 lỗi kỹ thuật; run-3 chạy trên bộ 24 câu cũ, không tính)* → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 22/28 (79%, chưa đạt chuẩn) · lượt 2 26/28 (93%, đạt chuẩn theo tự chấm; chấm mù gộp 25/28 = 89%, phiên chấm mù riêng 20/28 = 71%, xem `eval/report.md` mục 5) — run ID: run-4@20261127-233622 / run-5@20261127-234943 *(run-1, run-2 lỗi kỹ thuật; run-3 chạy trên bộ 24 câu cũ, không tính)* → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, 0 lỗi)

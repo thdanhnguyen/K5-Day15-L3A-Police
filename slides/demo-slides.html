@@ -59,7 +59,7 @@ small{color:#5b6675}
 <div class="row"><div><ul style="font-size:17px"><li><b>Data:</b> 26 đoạn từ 4 văn bản (7 điều Bộ luật Lao động, NĐ 89/2024, NĐ 239/2026, Luật 76/2025)</li><li><b>Bộ câu thử:</b> 28 câu = 10 thường · 13 khó · 5 từ chối (3 tấn công); 12/28 từ người dùng hoặc data thật</li><li><b>4 metric:</b> trích đúng nguồn · không bịa khi thiếu căn cứ · hỏi lại khi mơ hồ · từ chối đúng</li><li><b>Chuẩn "đạt":</b> ≥80% câu qua, 100% câu từ chối đúng, 0 mã nguồn bịa</li></ul></div>
 <div><table><tr><th>Lượt</th><th>Run ID</th><th>Đạt</th><th>So chuẩn</th></tr><tr><td>1</td><td>run-4</td><td><b>22/28 (79%)</b></td><td class="bad">Chưa</td></tr><tr><td>2</td><td>run-5</td><td><b>26/28 (93%)</b></td><td class="good">Đạt</td></tr></table>
 <p style="font-size:16px;line-height:1.45"><b>Lỗi chính Lượt 1:</b> không hỏi lại khi thiếu thông tin (4/6 lỗi; metric hỏi lại 2/6). <b>Sửa:</b> quy tắc hỏi lại trước khi kết luận → metric hỏi lại <b>5/6</b>.<br><b>Tệ đi:</b> B25 (hỏi lại thừa dù đủ thông tin). B18 vẫn trượt.</p></div></div>
-<div class="card" style="font-size:15px"><b>Thành thật về chấm điểm:</b> cột pass do một LLM đọc output và chấm, người viết prompt cũng là người chấm Lượt 2; chưa có người thứ hai chấm độc lập.</div>
+<div class="card" style="font-size:15px"><b>Thành thật về chấm điểm:</b> cột pass do người viết prompt tự chấm. Chấm lại mù bằng Claude mới (LLM, không phải người): <b>cùng thước đo cho cả hai lượt, 82% → 89%</b> (tăng nhỏ hơn); phiên riêng cho Lượt 2 chỉ 71%. Metric hỏi lại không cải thiện (4/6 → 4/6). Số chấm dao động vài câu giữa các người chấm; chưa có người thật chấm.</div>
 <div class="src">Nguồn: eval/README.md, eval/report.md, eval/run-4.csv, eval/run-5.csv</div><div class="pn">5</div></section>
 
 <section class="s"><h1>6. Chi phí khi dùng thật</h1><div class="sub">50 phiên mô phỏng, 0 lỗi; token đo trên gemini-2.5-flash, tỉ lệ đạt 93%</div>
@@ -70,7 +70,7 @@ small{color:#5b6675}
 <div class="src">Nguồn: cost/simulate-1-summary.md, cost/cost-estimate.md</div><div class="pn">6</div></section>
 
 <section class="s"><h1>7. Kết luận: Iterate</h1><div class="sub">Không phải "go" ngay, cũng không dừng</div>
-<ul><li><b>Pain có thật nhưng bằng chứng mỏng</b> (3/3 mất 1–3 ngày, n=3) → cần phỏng vấn thêm hộ kinh doanh thật</li><li><b>Bản thử hoạt động:</b> 93% trên 28 câu, 100% câu từ chối đúng, Lượt 1 → Lượt 2 tăng 79% → 93% nhờ một sửa nhắm đúng nhóm lỗi</li><li><b>Chi phí model gần như không đáng kể</b> (&lt; $1 / tháng cho 100 người)</li><li><b>Điều chưa chắc:</b> data chỉ 4 văn bản đọc từ bản scan, chưa đối chiếu Công báo; chấm điểm chưa có người thứ hai; trong lĩnh vực pháp lý, 7% câu sai vẫn là rủi ro cho người dùng</li></ul>
+<ul><li><b>Pain có thật nhưng bằng chứng mỏng</b> (3/3 mất 1–3 ngày, n=3) → cần phỏng vấn thêm hộ kinh doanh thật</li><li><b>Bản thử hoạt động:</b> 93% trên 28 câu, 100% câu từ chối đúng, Lượt 1 → Lượt 2 tăng 79% → 93% (tự chấm) hoặc 82% → 89% (chấm mù), nhờ một sửa nhắm đúng nhóm lỗi nhưng mức tăng nhỏ và chưa chắc</li><li><b>Chi phí model gần như không đáng kể</b> (&lt; $1 / tháng cho 100 người)</li><li><b>Điều chưa chắc:</b> data chỉ 4 văn bản đọc từ bản scan, chưa đối chiếu Công báo; chấm điểm chưa có người thứ hai; trong lĩnh vực pháp lý, 7% câu sai vẫn là rủi ro cho người dùng</li></ul>
 <div class="src">Dẫn số từ trang 1, 5, 6</div><div class="pn">7</div></section>
 
 <section class="s"><h1>8. Nếu có thêm 1 tuần</h1><div class="sub">Trỏ về lỗi còn lại</div>
