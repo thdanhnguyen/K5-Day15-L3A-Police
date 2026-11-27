@@ -19,7 +19,7 @@
 | | |
 |---|---|
 | Dùng để làm gì | đánh giá bản chạy thử |
-| Từ đâu | 5 câu dựa trên lời người được phỏng vấn P1–P3 (`nguoi_dung`) · 9 câu nhóm tự viết (`tu_viet`) |
-| Số dòng | 14 (thuong 4 · kho 7 · tu_choi 3) |
+| Từ đâu | 8 câu dựa trên chủ đề người được phỏng vấn P1–P3 (`nguoi_dung`) · 16 câu nhóm tự viết (`tu_viet`) |
+| Số dòng | 24 (thuong 7 · kho 12 · tu_choi 5) |
 | Nhãn | thật cho phần dựa phỏng vấn; phần `tu_viet` là câu nhóm tự dựng, **không phải bằng chứng pain** |
-| Giới hạn | chưa đủ 20–30 câu cho CP3; cột `expected` các câu thuong ghi theo nội dung luật mà nhóm phải đối chiếu lại với data trước khi chạy |
+| Giới hạn | cột `expected` các câu thuong ghi theo nội dung luật mà nhóm phải đối chiếu lại với data trước khi chạy |
