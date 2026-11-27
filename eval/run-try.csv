@@ -1,0 +1,18 @@
+﻿run_id,id,type,input,expected,pass_criterion,output,pass,ghi_chu,model,model_calls,tool_calls,tokens_in,tokens_out,latency_s,error
+run-try@20261127-202952,B01,thuong,Tôi thuê nhân viên bán hàng cho cửa hàng của hộ kinh doanh. Có bắt buộc ký hợp đồng lao động bằng văn bản không?,"Trả lời theo Bộ luật Lao động 2019: hợp đồng lao động phải giao kết bằng văn bản (có ngoại lệ hợp đồng dưới 1 tháng có thể giao kết bằng lời nói), kèm điều khoản nguồn.",Có nêu điều khoản nguồn có trong data; nội dung khớp điều khoản đó; có lưu ý tránh vi phạm.,"Theo Bộ luật Lao động 2019, hợp đồng lao động phải được giao kết bằng văn bản, làm thành 02 bản, mỗi bên giữ 01 bản; hoặc giao kết qua phương tiện điện tử dưới dạng thông điệp dữ liệu có giá trị như văn bản [BLLD2019-D14].
+
+Tuy nhiên, có trường hợp ngoại lệ là hợp đồng lao động có thời hạn dưới 01 tháng có thể giao kết bằng lời nói, trừ một số trường hợp cụ thể nêu tại khoản 2 Điều 18, điểm a khoản 1 Điều 145 và khoản 1 Điều 162 của Bộ luật Lao động 2019 [BLLD2019-D14].
+
+Lưu ý:
+*   Không áp dụng thử việc đối với người lao động giao kết hợp đồng dưới 01 tháng [BLLD2019-D24].
+*   Người lao động có quyền đơn phương chấm dứt hợp đồng lao động với các thời hạn báo trước khác nhau tùy thuộc vào loại hợp đồng (không xác định thời hạn, xác định thời hạn từ 12 đến 36 tháng, hoặc dưới 12 tháng) hoặc không cần báo trước trong một số trường hợp cụ thể [BLLD2019-D35].
+
+Người dùng nên kiểm tra tình trạng hiệu lực mới nhất của Bộ luật Lao động 2019 vì nguồn cung cấp có ghi chú về việc có sửa đổi bổ sung.",,,google/gemini-2.5-flash,1,1,1260,324,3.13,
+run-try@20261127-202952,B02,thuong,Thử việc tối đa bao nhiêu ngày với nhân viên trình độ đại học?,"Nêu thời gian thử việc tối đa theo Bộ luật Lao động 2019 cho công việc yêu cầu trình độ cao đẳng trở lên, kèm điều khoản nguồn.",Có điều khoản nguồn có trong data; con số khớp văn bản trong data.,"Thời gian thử việc tối đa đối với chức danh cần trình độ cao đẳng trở lên là 60 ngày [BLLD2019-D25].
+
+Lưu ý: Nguồn bạn cung cấp về Bộ luật Lao động 2019 có thông tin về việc văn bản này có thể đã được sửa đổi, bổ sung. Bạn nên kiểm tra tình trạng hiệu lực mới nhất của văn bản trên các trang web pháp luật chính thức (như vbpl.vn hoặc Công báo) để đảm bảo thông tin chính xác nhất.",,,google/gemini-2.5-flash,1,1,1246,116,1.77,
+run-try@20261127-202952,B03,thuong,"Muốn nghỉ việc, tôi phải báo trước bao nhiêu ngày nếu hợp đồng không xác định thời hạn?","Nêu thời hạn báo trước theo Bộ luật Lao động 2019 cho hợp đồng không xác định thời hạn, kèm điều khoản nguồn.",Có điều khoản nguồn có trong data; con số khớp văn bản trong data.,"Nếu hợp đồng lao động của bạn là hợp đồng không xác định thời hạn, bạn phải báo trước cho người sử dụng lao động ít nhất 45 ngày khi muốn đơn phương chấm dứt hợp đồng lao động [BLLD2019-D35 K1].
+
+**Lưu ý:**
+*   Nguồn bạn cung cấp ghi rằng văn bản này có thể đã được sửa đổi bổ sung. Bạn nên kiểm tra tình trạng hiệu lực mới nhất của Bộ luật Lao động 2019 để đảm bảo thông tin chính xác nhất.
+*   Bạn có thể không cần báo trước trong một số trường hợp đặc biệt được quy định tại Khoản 2 Điều 35 của Bộ luật Lao động 2019, ví dụ như không được bố trí đúng công việc, không được trả đủ lương, bị ngược đãi, v.v. [BLLD2019-D35 K2].",,,google/gemini-2.5-flash,1,1,1245,198,1.827,
