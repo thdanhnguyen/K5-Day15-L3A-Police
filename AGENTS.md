@@ -40,6 +40,6 @@ Khung chỉ dùng thư viện chuẩn của Python. Thêm thư viện thì ghi v
 
 ## Quy ước của nhóm
 
-- Ngôn ngữ trả lời người dùng: __
-- Phong cách code / đặt tên: __
-- Ai duyệt thay đổi do agent tạo trước khi commit: __
+- Ngôn ngữ trả lời người dùng: tiếng Việt
+- Phong cách code / đặt tên: Python chỉ thư viện chuẩn; hàm snake_case; mỗi `@tool` có docstring 4 ý (tên · input · output · tác động ra ngoài); comment và tên người dùng thấy bằng tiếng Việt
+- Ai duyệt thay đổi do agent tạo trước khi commit: người chạy agent đọc diff trước khi commit; code do Tuấn, Đăng rà; tài liệu do Danh rà; `eval/` do San rà *(đề xuất, nhóm xác nhận)*

@@ -1,3 +1,5 @@
+> **Bản được chấm của hackathon là `codebase/` + `run.py` (chỉ thư viện chuẩn Python), cách chạy ở mục "Chạy trong 3 phút" cuối file.** Phần còn lại của README mô tả pipeline lớn trong `app/` (Docker, Elasticsearch, NebulaGraph), `run.py eval` không dùng pipeline này.
+
 # DMT Legal GraphRAG
 
 He thong Hoi dap va Tra cuu Van ban Quy pham Phap luat (VBQPPL) Viet Nam ung dung kien truc ket hop Hybrid RAG, Knowledge Graph va Mo hinh ngon ngu lon.
@@ -302,12 +304,12 @@ python -m finetune.evaluate
 
 ---
 
-## Chạy bản thử của hackathon (`codebase/`, chỉ thư viện chuẩn Python)
+## Chạy trong 3 phút (bản thử của hackathon, `codebase/`)
 
 Đây là bản được chấm (`run.py eval`, `run.py simulate`); không cần Docker hay `app/`.
 
 ```
-cp .env.example .env        # rồi điền 3 dòng: MODEL_PROVIDER (openrouter | openai | anthropic | ollama | fake), MODEL_NAME, API_KEY
+cp .env.example .env        # điền API_KEY (hoặc OPENROUTER_API_KEY); MODEL_PROVIDER/MODEL_NAME đã có sẵn trong .env.example
 python3 run.py check        # kiểm bộ câu thử + metric
 python3 run.py              # hỏi thử 1 câu
 python3 run.py eval --try   # 3 câu đầu, phải thấy token > 0

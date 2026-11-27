@@ -1,6 +1,6 @@
 # Data card — dữ liệu bản chạy thử dùng
 
-> Bản đầu CP2. Dữ liệu thật do nhóm code (Tuấn, Đăng) đưa vào `data/`; các ô `__` điền khi file data đã có. Không commit nguyên tài liệu, chỉ đoạn trích ngắn có mã điều khoản.
+> Cập nhật 28/11/2026 (CP4). Data nhóm dùng trong `data/legal_chunks.jsonl`. Không commit nguyên tài liệu / file PDF, chỉ đoạn trích ngắn đã viết lại.
 
 ## Dataset 1 · Văn bản pháp luật trích (`data/legal_chunks.jsonl`)
 

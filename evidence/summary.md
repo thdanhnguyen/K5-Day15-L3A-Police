@@ -7,15 +7,15 @@
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | không dùng nguồn này |
 | Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☑ | `evidence/interviews/P1.md`, `P2.md`, `P3.md` |
 | Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
 
 ## 2. Số chính
 
-- Đào data: __/__ (__%) …
+- Đào data: **không dùng nguồn này** (nhóm không có data hành vi người dùng).
 - Phỏng vấn: 3/3 người từng tra cứu quy định (2/3 gặp vướng trực tiếp về hiệu lực/sửa đổi bổ sung, 1/3 mất 1 ngày tự search và lo rủi ro lớn) *(n nhỏ không ghi %)* · số lần / tháng: P1 không nhớ, P2 không nhớ, P3 ≥1 lần · mỗi lần mất: P1 1 ngày, P2 không nêu rõ, P3 2–3 ngày/Nghị định
-- Khảo sát: n = __ · __/__ (__%) …
+- Khảo sát: **không dùng nguồn này** (chưa làm khảo sát).
 
 Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
@@ -35,7 +35,7 @@ Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
 ## 4. Các nguồn có khớp nhau không
 
-Data nói __; người dùng nói __. Khớp / lệch ở đâu, vì sao: Chưa đào data/khảo sát; riêng 3 phỏng vấn khớp nhau ở điểm đều mất nhiều thời gian tự tra cứu (1–3 ngày) và lo ngại hoặc đã gặp hậu quả khi thiếu/sai thông tin hiệu lực văn bản.
+Không có data hay khảo sát để đối chiếu, nên chỉ có phỏng vấn: riêng 3 phỏng vấn khớp nhau ở điểm đều mất nhiều thời gian tự tra cứu (1–3 ngày) và lo ngại hoặc đã gặp hậu quả khi thiếu/sai thông tin hiệu lực văn bản.
 
 ## 5. Kết luận
 
