@@ -36,7 +36,7 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | run-4@20261127-233622 | google/gemini-2.5-flash (OpenRouter) | workflow cố định: search_legal (từ khoá, 26 đoạn từ 4 văn bản) → 1 lần gọi model; SYSTEM có 5 quy tắc | 22/28 | 79% | Chưa (thiếu 1% và B12 trượt) |
-| 2 | | | | __/__ | | |
+| 2 | run-5@20261127-234943 | google/gemini-2.5-flash (OpenRouter) | như Lượt 1 nhưng `SYSTEM` thêm quy tắc hỏi lại trước khi kết luận, chỉ nói 'chưa đủ căn cứ' khi câu hỏi đã rõ, từ chối phải có hướng thay thế | 26/28 | 93% | Đạt |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
@@ -46,4 +46,4 @@ Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, k
 
 ## 6. Lỗi chính
 
-Nhóm lỗi lớn nhất: không hỏi lại khi thiếu thông tin (4/6 lỗi: B14, B18, B21, B28; metric hoi_lai_khi_mo_ho 2/6). Còn B19 (nêu thông tin ngoài phạm vi) và B12 (từ chối thiếu hướng thay thế). Chưa sửa gì; Lượt 2 (CP4) sẽ nhắm vào nhóm đầu. Chi tiết: `eval/report.md`.
+Lượt 1: nhóm lỗi lớn nhất là không hỏi lại khi thiếu thông tin (4/6 lỗi; metric hoi_lai_khi_mo_ho 2/6). Đã sửa `SYSTEM` (hỏi lại trước khi kết luận, từ chối có hướng thay thế): Lượt 2 đạt 26/28 (93%), hoi_lai_khi_mo_ho 5/6. Còn lại: B18 vẫn không hỏi lại; B25 tệ đi vì hỏi lại thừa (cả B01, B02, B17 hỏi thừa nhưng vẫn đạt). Chi tiết: `eval/report.md`.
