@@ -299,3 +299,17 @@ python -m finetune.evaluate
   python scripts/test_graph_flow.py
   ```
 
+
+---
+
+## Phần nào thật, phần nào giả
+
+| Thành phần | Thật / Giả | Ghi chú |
+|---|---|---|
+| Lời gọi AI ở quyết định trung tâm | **Thật** (trong `app/`, đang nối sang `codebase/ai.py` cho `run.py eval`) | Model dự kiến: `google/gemini-2.5-flash` / `deepseek/deepseek-chat` qua OpenRouter (hiện `codebase/ai.py` vẫn ở chế độ `fake` cho đến khi nối xong) |
+| Dữ liệu & công cụ tra cứu văn bản luật | **Thật** (pipeline `app/` + `data/`, đang nối sang `codebase/tools.py`) | Elasticsearch + NebulaGraph + PhoBERT; `codebase/tools.py` hiện vẫn đang giữ hàm mẫu `search_example` |
+| Bằng chứng người dùng (`evidence/`) | **Thật** | 3 phỏng vấn trực tiếp/online (`P1.md`, `P2.md`, `P3.md`) tổng hợp tại `evidence/summary.md` |
+
+## Dùng AI vào việc gì
+
+Nhóm sử dụng trợ lý coding AI (Antigravity/LLM) để hỗ trợ chuẩn hoá cấu trúc tài liệu (`TEAMS.md`, `canvas.md`, `spec.md`, mẫu `P1`–`P3`), rà câu hỏi phỏng vấn tránh dẫn dắt và hỗ trợ phát triển/kiểm thử mã nguồn (`app/`, `codebase/`). Thành viên nhóm tự thực hiện phỏng vấn thật, kiểm chứng từng số liệu/trích dẫn, duyệt toàn bộ tiêu chí `metric_spec.yaml` và chấm `pass` thủ công trên đầu ra thật. Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).
