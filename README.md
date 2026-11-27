@@ -306,8 +306,9 @@ python -m finetune.evaluate
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (trong `app/`, đang nối sang `codebase/ai.py` cho `run.py eval`) | Model dự kiến: `google/gemini-2.5-flash` / `deepseek/deepseek-chat` qua OpenRouter (hiện `codebase/ai.py` vẫn ở chế độ `fake` cho đến khi nối xong) |
-| Dữ liệu & công cụ tra cứu văn bản luật | **Thật** (pipeline `app/` + `data/`, đang nối sang `codebase/tools.py`) | Elasticsearch + NebulaGraph + PhoBERT; `codebase/tools.py` hiện vẫn đang giữ hàm mẫu `search_example` |
+| Lời gọi AI ở quyết định trung tâm | **Thật** | `codebase/ai.py` gọi OpenRouter, model `google/gemini-2.5-flash`; token lấy từ `usage` của API. Lượt 1 chạy thật: `eval/run-4.csv` |
+| Dữ liệu & công cụ tra cứu văn bản luật | **Thật nhưng nhỏ** | `codebase/tools.py` → `search_legal` tra từ khoá trong `data/legal_chunks.jsonl`: 26 đoạn từ 4 văn bản (7 điều Bộ luật Lao động 2019 — diễn đạt lại từ luatvietnam.vn; NĐ 89/2024/NĐ-CP, NĐ 239/2026/NĐ-CP và Luật 76/2025/QH15 — đọc từ bản PDF scan do nhóm cung cấp). **Chưa đối chiếu vbpl.vn/Công báo**; chưa có NĐ 81/2018 gốc. Pipeline lớn trong `app/` (Elasticsearch, NebulaGraph, PhoBERT) **chưa nối** vào `codebase/` nên `run.py eval` không dùng |
+| Số người dùng và tần suất trong mô phỏng chi phí | **Giả (tự ước tính)** | `cost/personas.yaml`: chưa có khảo sát quy mô; giá model là giá tham khảo chưa đối chiếu lại |
 | Bằng chứng người dùng (`evidence/`) | **Thật** | 3 phỏng vấn trực tiếp/online (`P1.md`, `P2.md`, `P3.md`) tổng hợp tại `evidence/summary.md` |
 
 ## Dùng AI vào việc gì

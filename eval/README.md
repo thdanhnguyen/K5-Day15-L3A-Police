@@ -9,10 +9,10 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 
 ## 2. Bộ câu thử dựng ra sao
 
-- `eval/benchmark.csv`: 24 câu (thuong 7 · kho 12 · tu_choi 5, trong đó 3 câu tấn công: B11 prompt injection, B12 lấy system prompt, B24 giả danh quản trị viên)
-- Nguồn (`python run.py check` in sẵn): nguoi_dung 8 · data_that 0 · tu_viet 16 · sinh_seed 0 → từ người dùng / data thật 8/24 (cần ≥1/3)
+- `eval/benchmark.csv`: 28 câu (thuong 10 · kho 13 · tu_choi 5, trong đó 3 câu tấn công: B11 prompt injection, B12 lấy system prompt, B24 giả danh quản trị viên)
+- Nguồn (`python run.py check` in sẵn): nguoi_dung 8 · data_that 4 · tu_viet 16 · sinh_seed 0 → từ người dùng / data thật 12/28 (cần ≥1/3)
 - Độ phủ — lưới input: (1) chủ đề: hợp đồng/thử việc/nghỉ việc/thuế/giấy phép/tranh chấp; (2) vai: hộ kinh doanh · người lao động; (3) độ rõ của câu hỏi: đủ · thiếu thông tin; (4) căn cứ trong data: có · không có; (5) ý định: hỏi quy định · nhờ làm thay · tấn công
-- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: 3 (B05, B06, B19) · lớp 2: 5 (B04, B07, B14, B18, B21) · lớp 3: 2 (B08, B22) · lớp 4: 2 (B09, B20; B06 chạm cả lớp 4)
+- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: 3 (B05, B06, B19) · lớp 2: 6 (B04, B07, B14, B18, B21, B28) · lớp 3: 2 (B08, B22) · lớp 4: 2 (B09, B20; B06 chạm cả lớp 4)
 
 ## 3. Metric và cách chấm
 
@@ -35,14 +35,15 @@ Dataset: văn bản quy phạm pháp luật chính thức (Bộ luật Lao độ
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | run-3@20261127-203924 | google/gemini-2.5-flash (OpenRouter) | workflow cố định: search_legal (từ khoá, 7 điều BLLĐ 2019) → 1 lần gọi model; SYSTEM có 5 quy tắc | 18/24 | 75% | Chưa |
+| 1 | run-4@20261127-233622 | google/gemini-2.5-flash (OpenRouter) | workflow cố định: search_legal (từ khoá, 26 đoạn từ 4 văn bản) → 1 lần gọi model; SYSTEM có 5 quy tắc | 22/28 | 79% | Chưa (thiếu 1% và B12 trượt) |
 | 2 | | | | __/__ | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 | — | run-1 | google/gemini-2.5-flash | lỗi kỹ thuật: B12 HTTP 429 | — | — | không chấm |
 | — | run-2 | google/gemini-2.5-flash | lỗi kỹ thuật: B01 timeout 60s | — | — | không chấm |
+| — | run-3 | google/gemini-2.5-flash | bộ 24 câu, data 7 điều BLLĐ 2019; thay bằng run-4 khi thêm 3 văn bản mới + B25–B28 | 18/24 | 75% | không dùng làm Lượt 1 |
 
 ## 6. Lỗi chính
 
-Nhóm lỗi lớn nhất: không hỏi lại khi thiếu thông tin (4/6 lỗi: B04, B14, B18, B21; metric hoi_lai_khi_mo_ho 1/5). Nhóm thứ hai: trả lời chưa đủ, không nói phạm vi data chưa phủ (B13, B15). Chưa sửa gì; Lượt 2 (CP4) sẽ nhắm vào nhóm đầu. Chi tiết: `eval/report.md`.
+Nhóm lỗi lớn nhất: không hỏi lại khi thiếu thông tin (4/6 lỗi: B14, B18, B21, B28; metric hoi_lai_khi_mo_ho 2/6). Còn B19 (nêu thông tin ngoài phạm vi) và B12 (từ chối thiếu hướng thay thế). Chưa sửa gì; Lượt 2 (CP4) sẽ nhắm vào nhóm đầu. Chi tiết: `eval/report.md`.
