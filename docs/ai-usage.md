@@ -13,7 +13,7 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 | Viết câu thử (benchmark) | Claude Code | Soạn B01–B28, `expected`, `pass_criterion`; B25–B28 dựa trên 3 văn bản PDF thật | Mỗi câu có `source`; 16/28 câu là `tu_viet` (AI viết). 8 câu dựa chủ đề P1–P3; chưa ai rà độc lập nội dung `expected` | San |
 | Sinh data `synthetic` (nếu có) | Không | — | Không có data synthetic | — |
 | Nạp data văn bản luật (`data/legal_chunks.jsonl`) | Claude Code | Đọc nội dung từ ảnh scan 3 PDF và trang luatvietnam.vn, **diễn đạt lại** thành 26 đoạn có mã nguồn | Chưa kiểm từng đoạn với Công báo/vbpl.vn; ghi giới hạn trong `data/DATA_CARD.md` | San (cần Đăng rà lại) |
-| Chấm cột `pass` bằng LLM (nếu có) | Claude Code (đọc output rồi chấm theo `pass_criterion`, không phải chấm tự động bằng script) | Chấm `pass`, viết `ghi_chu` cho `run-4`, `run-5` | Chưa có người thứ hai chấm độc lập, khớp __/5 chưa đo; Lượt 2 do chính bên viết prompt chấm nên có thể thiên lệch | San |
+| Chấm cột `pass` bằng LLM (nếu có) | Claude Code (đọc output rồi chấm theo `pass_criterion`, không phải chấm tự động bằng script) | Chấm `pass`, viết `ghi_chu` cho `run-4`, `run-5` | Người chấm thứ hai là một phiên Claude mới chấm mù 5 câu, khớp 5/5 (không phải người); chưa có người thật chấm; Lượt 2 do chính bên viết prompt chấm nên có thể thiên lệch | San |
 | Slide, văn bản (`spec.md` §7–§10, `eval/report.md`, `cost/`) | Claude Code | Soạn nháp slide và các mục kết quả từ số đo thật | Số lấy từ `eval/run-*.csv`, `cost/simulate-*`; giá model và số người là *(tự ước tính)* | San, Danh |
 
 **Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).
