@@ -44,6 +44,8 @@ load_env()
 MODEL_PROVIDER = (os.environ.get("MODEL_PROVIDER") or "fake").strip().lower()
 MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
+if not API_KEY and MODEL_PROVIDER == "openrouter":   # .env.example của nhóm đặt tên OPENROUTER_API_KEY
+    API_KEY = (os.environ.get("OPENROUTER_API_KEY") or "").strip()
 
 
 @model_call
