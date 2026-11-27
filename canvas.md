@@ -6,9 +6,9 @@
 
 | # | Dòng | Nhóm điền |
 |---|---|---|
-| 1 | Track + lát cắt dự kiến | |
-| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | |
-| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | |
+| 1 | Track + lát cắt dự kiến | F |
+| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | Người dùng là hộ kinh doanh hoặc các trường hợp khác |
+| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Hộ kinh doanh trong quá trình thực hiện quá trình kinh doanh thì gặp phải rất nhiều khó khăn vì có quá nhiều luật, dẫn đến không biết rõ luật và gây ra vi phạm về sau |
 | 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | |
 | 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | |
 | 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | |
