@@ -40,11 +40,11 @@ prices:             # USD / 1 triệu token. Không có further-reading/model-pr
   - model: google/gemini-2.5-flash
     input: 0.30
     output: 2.50
-    source: "https://ai.google.dev/gemini-api/docs/pricing · giá tham khảo (tự ước tính, chưa đối chiếu lại ngày 27/11/2026). Đây là model đã đo token"
+    source: "https://ai.google.dev/gemini-api/docs/pricing · đã đối chiếu 28/11/2026: input $0,30, output $2,50 / 1M token (output gồm token suy luận). Đây là model đã đo token"
   - model: google/gemini-2.5-pro
     input: 1.25
     output: 10.00
-    source: "https://ai.google.dev/gemini-api/docs/pricing · giá tham khảo (tự ước tính, chưa đối chiếu lại ngày 27/11/2026). Mức model mạnh để so sánh"
+    source: "https://ai.google.dev/gemini-api/docs/pricing · đã đối chiếu 28/11/2026: input $1,25, output $10,00 / 1M token (prompt tới 200k token). Mức model mạnh để so sánh"
 
 usd_to_vnd:         # tuỳ chọn: điền thì bản tóm tắt in thêm tiền Việt
   rate:

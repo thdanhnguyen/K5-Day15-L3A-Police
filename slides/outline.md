@@ -20,4 +20,9 @@ Ai nói trang nào (mỗi người ≥1 phần):
 
 | Trang | Người nói |
 |---|---|
-| | |
+| 1 Người dùng & pain · 2 Vì sao chọn bài này · 7 Kết luận | Danh |
+| 3 Giải pháp (sơ đồ, công cụ tra cứu, data) | Đăng |
+| 4 Demo live · 6 Chi phí khi dùng thật | Tuấn |
+| 5 Đánh giá thế nào · 8 Nếu có thêm 1 tuần | San |
+
+*(Đề xuất theo phân công trong `TEAMS.md`: Danh bằng chứng và spec, Đăng data và công cụ, Tuấn chạy eval và simulate, San bộ câu thử và đánh giá. Nhóm chỉnh lại nếu muốn đổi người.)*

@@ -8,7 +8,7 @@
 
 - **Persona** (`cost/personas.yaml`): 3 kiểu. `dung_it` 50% (1 phiên/người/tháng, 1 lượt/phiên), `dung_vua` 30% (3 phiên, 2 lượt), `dung_nhieu` 20% (8 phiên, 3 lượt). Nguồn: chỉ P3 nói tra cứu ≥1 lần trong tháng qua; P1, P2 không nhớ số lần; còn lại **(tự ước tính)**.
 - **Số người dùng thật** 3 kịch bản: thấp 30 · cơ sở 100 · cao 300. Nguồn: **(tự ước tính)**, cơ sở 100 người khớp `spec.md` §2, thấp và cao là 0,3 lần và 3 lần. Chưa có khảo sát quy mô.
-- **Giá** 2 mức model, USD / 1 triệu token: `google/gemini-2.5-flash` vào 0,30 · ra 2,50; `google/gemini-2.5-pro` vào 1,25 · ra 10,00. Nguồn: trang giá Google (https://ai.google.dev/gemini-api/docs/pricing), **chép theo trí nhớ, chưa đối chiếu lại ngày 28/11/2026** và repo không có `further-reading/model-prices.md`; cần kiểm lại trước khi nộp.
+- **Giá** 2 mức model, USD / 1 triệu token: `google/gemini-2.5-flash` vào 0,30 · ra 2,50; `google/gemini-2.5-pro` vào 1,25 · ra 10,00. Nguồn: trang giá Google (https://ai.google.dev/gemini-api/docs/pricing), **đã đối chiếu ngày 28/11/2026** (repo không có `further-reading/model-prices.md`). Lưu ý: giá là giá gói trả phí tiêu chuẩn; chạy qua OpenRouter có thể có phí nền tảng riêng, chưa tính.
 - **Tỉ lệ đạt** dùng để tính: 26/28 (93%) — lượt `run-5` (lượt 2)
 - Đo token trên model `google/gemini-2.5-flash` (qua OpenRouter), tính giá model `google/gemini-2.5-flash` và `google/gemini-2.5-pro`. Số token của Pro là suy từ token đo trên Flash, thực tế có thể lệch vì mỗi hãng tách token khác nhau.
 
@@ -40,4 +40,4 @@ Chi phí / task thành công = chi phí trung bình mỗi phiên ÷ tỉ lệ đ
 - **Chưa tính chi phí ngoài model:** hosting, lưu trữ, nhân công kiểm tra và cập nhật văn bản luật khi bị sửa đổi. Đây có thể lớn hơn tiền model nhiều lần.
 - Mô phỏng dùng câu hỏi lấy từ bộ câu thử, tức câu nhóm tự viết, không phải câu hỏi thật của người dùng; người dùng thật có thể hỏi dài hơn hoặc nhiều lượt hơn.
 - Độ nhạy: đổi Flash sang Pro tăng chi phí khoảng 4 lần (từ $0,68 lên $2,76 mỗi tháng cho 100 người), vẫn nhỏ. Mình chưa đo nếu Pro đạt tỉ lệ cao hơn thì chi phí / task thành công đổi thế nào, vì chưa chạy `eval` bằng Pro.
-- Giá model chưa đối chiếu lại; sai giá làm sai toàn bộ bảng trên.
+- Giá model đã đối chiếu với trang giá Google ngày 28/11/2026; giá có thể thay đổi, và chưa tính phí nền tảng OpenRouter (nếu có).
