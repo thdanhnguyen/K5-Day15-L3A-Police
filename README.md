@@ -331,4 +331,4 @@ Luồng: `codebase/agent.py` → `tools.search_legal` (từ khoá, `data/legal_c
 
 ## Dùng AI vào việc gì
 
-Nhóm sử dụng trợ lý coding AI (Antigravity/LLM) để hỗ trợ chuẩn hoá cấu trúc tài liệu (`TEAMS.md`, `canvas.md`, `spec.md`, mẫu `P1`–`P3`), rà câu hỏi phỏng vấn tránh dẫn dắt và hỗ trợ phát triển/kiểm thử mã nguồn (`app/`, `codebase/`). Thành viên nhóm tự thực hiện phỏng vấn thật, kiểm chứng từng số liệu/trích dẫn, duyệt toàn bộ tiêu chí `metric_spec.yaml` và chấm `pass` thủ công trên đầu ra thật. Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).
+Nhóm sử dụng trợ lý coding AI (Antigravity/LLM) để hỗ trợ chuẩn hoá cấu trúc tài liệu (`TEAMS.md`, `canvas.md`, `spec.md`, mẫu `P1`–`P3`), rà câu hỏi phỏng vấn tránh dẫn dắt và hỗ trợ phát triển/kiểm thử mã nguồn (`app/`, `codebase/`). Thành viên nhóm tự thực hiện phỏng vấn thật và kiểm chứng số liệu/trích dẫn. Cột `pass` do Claude Code chấm lần đầu, sau đó San và Danh chấm lại (tờ chấm trong repo mới ghi 5/28 câu, `eval/README.md` mục 3). Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).

@@ -106,7 +106,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 
 ## §10. Phân công & changelog
 - Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): Xem chi tiết tại `TEAMS.md` (Danh: điều phối, bằng chứng, spec/slides; Tuấn & Đăng: code chính agent, AI, tools, data, chạy eval/simulate; San: bộ câu thử, metric, chấm pass, validation).
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`): Nhóm dùng trợ lý AI hỗ trợ soạn thảo tài liệu cấu trúc (`canvas.md`, `spec.md`, mẫu phỏng vấn `P1`–`P3`), rà câu hỏi phỏng vấn và hỗ trợ code/đánh giá khung thử nghiệm; toàn bộ số liệu phỏng vấn, chuẩn "đạt" và quyết định kỹ thuật đều do thành viên nhóm kiểm chứng và duyệt trực tiếp.
+- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`): Nhóm dùng trợ lý AI hỗ trợ soạn thảo tài liệu cấu trúc (`canvas.md`, `spec.md`, mẫu phỏng vấn `P1`–`P3`), rà câu hỏi phỏng vấn và hỗ trợ code/đánh giá khung thử nghiệm; số liệu phỏng vấn do thành viên nhóm kiểm chứng; cột `pass` do Claude Code chấm lần đầu rồi San và Danh chấm lại (tờ chấm trong repo mới ghi 5/28 câu).
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -118,6 +118,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): Không dù
 | 27/11 23:50 | Sửa `SYSTEM` trong `codebase/agent.py` (hỏi lại trước khi kết luận; chỉ nói "chưa đủ căn cứ" khi câu hỏi đã rõ; từ chối phải có hướng thay thế) rồi chạy Lượt 2 `run-5` | Lượt 1 `run-4` (79%): 4/6 lỗi là không hỏi lại khi thiếu thông tin (B14, B18, B21, B28). Kết quả Lượt 2: 93%; B25 tệ đi vì hỏi lại thừa. Không đổi data, công cụ, câu thử, chuẩn "đạt" |
 | 28/11 | Cập nhật §4 (bảng công cụ đổi `search_example` → `search_legal`, mục "phần nào còn giả"), thêm mục chạy bản thử vào `README.md`, ghi rõ trong `eval/README.md` rằng `pass` do LLM chấm và chưa có người kiểm | Các mục này lỗi thời sau khi nối model thật và nạp data ở CP3; rà soát CP1–CP4. Không đổi chuẩn "đạt", câu thử hay kết quả các lượt |
 | 28/11 | Thêm `MODEL_PROVIDER`, `MODEL_NAME`, `API_KEY` vào `.env.example`; `ai.py` đọc `OPENROUTER_MODEL`; README thêm ghi chú bản được chấm; điền ô trống `evidence/summary.md`, `AGENTS.md`, `DATA_CARD.md`; xoá `evidence/data-mining.md` (không dùng đào data) | Rà soát CP4: clone mới theo README rơi vào chế độ giả vì `.env.example` thiếu 3 dòng cấu hình. Không đổi chuẩn "đạt", câu thử hay kết quả các lượt |
+| 28/11 | Sửa mô tả người chấm `pass` ở `spec.md` §10, `README.md`, `eval/README.md`, `eval/report.md`, `docs/ai-usage.md`: AI chấm lần đầu, San và Danh chấm lại | Cập nhật theo xác nhận của San; mô tả cũ ghi sai là người chấm thủ công ngay từ đầu. Không đổi cột `pass`, chuẩn "đạt" hay câu thử |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

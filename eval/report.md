@@ -50,7 +50,7 @@ Metric `hoi_lai_khi_mo_ho` (lớp 2: B04, B07, B14, B18, B21, B28): đạt 2/6 =
 
 ## 5. Kiểm chứng bằng người chấm độc lập (LLM, chấm mù)
 
-Cột `pass` ở trên do chính người viết prompt chấm. Để kiểm, mình cho các phiên Claude mới (không xem `pass` cũ, chỉ đọc `input`, `pass_criterion`, `output`) chấm lại toàn bộ 28 câu. **Đây là LLM cùng họ model, không phải người**, chỉ giảm thiên lệch của người tự chấm. Kết quả lưu ở `eval/grader2-run-4.csv`, `eval/grader2-run-5.csv` (hai phiên riêng cho từng lượt) và `eval/grader2-run-4-mixed.csv`, `eval/grader2-run-5-mixed.csv` (một phiên chấm gộp 56 câu đã xáo trộn, che tên lượt, cùng một thước đo).
+Cột `pass` ở trên do Claude (người viết prompt) chấm lần đầu; sau đó San và Danh chấm lại (xem `eval/README.md` mục 3). Để kiểm, mình cho các phiên Claude mới (không xem `pass` cũ, chỉ đọc `input`, `pass_criterion`, `output`) chấm lại toàn bộ 28 câu. **Đây là LLM cùng họ model, không phải người**, chỉ giảm thiên lệch của người tự chấm. Kết quả lưu ở `eval/grader2-run-4.csv`, `eval/grader2-run-5.csv` (hai phiên riêng cho từng lượt) và `eval/grader2-run-4-mixed.csv`, `eval/grader2-run-5-mixed.csv` (một phiên chấm gộp 56 câu đã xáo trộn, che tên lượt, cùng một thước đo).
 
 | Cách chấm | Lượt 1 (`run-4`) | Lượt 2 (`run-5`) | Thay đổi |
 |---|---|---|---|
